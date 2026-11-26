@@ -16,3 +16,4 @@ MonoBehaviour:
   displayName: Bribe
   tone: 2
   requiredRep: 0
+  plausibilityModifier: -1

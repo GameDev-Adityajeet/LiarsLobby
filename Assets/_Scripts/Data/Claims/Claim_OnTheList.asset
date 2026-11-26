@@ -17,3 +17,4 @@ MonoBehaviour:
   spokenLine: I'm on the list.
   ledgerTag: visitor
   requiredRep: 80
+  basePlausibility: 4

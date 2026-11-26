@@ -15,5 +15,6 @@ MonoBehaviour:
   id: claim_plumber
   displayName: Plumber
   spokenLine: I'm the plumber.
-  ledgerTag: "contractor\t"
+  ledgerTag: contractor
   requiredRep: 0
+  basePlausibility: 6

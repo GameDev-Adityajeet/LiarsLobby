@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35eb8e7a2a8e6934b929d6551fbd74e7, type: 3}
+  m_Name: GameBalance
+  m_EditorClassIdentifier: Assembly-CSharp::GameBalanceSO
+  plausibilityMultiplier: 3
+  weaknessBonus: 25
+  resistancePenalty: 25
+  ledgerContradictionPenalty: 30
+  memoryContradictionPenalty: 20
+  claimReusePenalty: 15
+  maxAttempts: 2
+  passThreshold: 0
+  caughtThreshold: 100
+  decisionLine: 50

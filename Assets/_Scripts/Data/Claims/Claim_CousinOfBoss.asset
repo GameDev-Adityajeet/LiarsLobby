@@ -17,3 +17,4 @@ MonoBehaviour:
   spokenLine: I'm the boss's cousin.
   ledgerTag: family
   requiredRep: 120
+  basePlausibility: 3

@@ -17,3 +17,4 @@ MonoBehaviour:
   spokenLine: Delivery for the front desk.
   ledgerTag: contractor
   requiredRep: 0
+  basePlausibility: 6

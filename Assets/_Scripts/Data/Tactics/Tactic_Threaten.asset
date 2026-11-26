@@ -16,3 +16,4 @@ MonoBehaviour:
   displayName: Threaten
   tone: 3
   requiredRep: 20
+  plausibilityModifier: -2

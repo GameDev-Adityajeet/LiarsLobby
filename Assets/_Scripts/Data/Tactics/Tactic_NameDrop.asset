@@ -16,3 +16,4 @@ MonoBehaviour:
   displayName: Name-drop
   tone: 5
   requiredRep: 60
+  plausibilityModifier: -1

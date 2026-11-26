@@ -16,3 +16,4 @@ MonoBehaviour:
   displayName: Friendly
   tone: 0
   requiredRep: 0
+  plausibilityModifier: 1

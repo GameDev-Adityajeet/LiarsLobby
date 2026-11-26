@@ -17,3 +17,4 @@ MonoBehaviour:
   spokenLine: Surprise inspection.
   ledgerTag: official
   requiredRep: 40
+  basePlausibility: 4

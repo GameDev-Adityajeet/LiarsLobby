@@ -16,3 +16,4 @@ MonoBehaviour:
   displayName: Confuse
   tone: 4
   requiredRep: 140
+  plausibilityModifier: -3
