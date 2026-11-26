@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c30dfb8bfab98845a4b59be627355db, type: 3}
+  m_Name: Guard_Nina
+  m_EditorClassIdentifier: Assembly-CSharp::GuardArchetypeSO
+  id: g_nina
+  displayName: Nina
+  shape: 1
+  color: {r: 0.72156864, g: 0.9137255, b: 0.5254902, a: 1}
+  traits:
+  - {fileID: 11400000, guid: 2ad59fa6859ba6e4689cf4b412d87777, type: 2}
+  voiceLine: A chatty guard who lives for gossip.
+  baseSuspicion: 50
+  greetingLine: Ooh, a visitor! Name? Business? Details!
+  passLine: Mmm, juicy. Go on in.
+  caughtLine: Hold on. Something doesn't add up.

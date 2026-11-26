@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c30dfb8bfab98845a4b59be627355db, type: 3}
+  m_Name: Guard_Marcus
+  m_EditorClassIdentifier: Assembly-CSharp::GuardArchetypeSO
+  id: g_marcus
+  displayName: Marcus
+  shape: 2
+  color: {r: 0.89411765, g: 0.34117648, b: 0.18039216, a: 1}
+  traits:
+  - {fileID: 11400000, guid: 2125b05d1368b3c469427aeff0c17b7b, type: 2}
+  voiceLine: A jumpy night guard who suspects everyone and trusts nobody.
+  baseSuspicion: 50
+  greetingLine: Name? Business? Hands out of your pockets.
+  passLine: ...Fine. But I'm watching you.
+  caughtLine: Something's off. You're not going anywhere.

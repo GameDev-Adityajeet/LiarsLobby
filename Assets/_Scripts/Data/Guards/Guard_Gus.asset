@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c30dfb8bfab98845a4b59be627355db, type: 3}
+  m_Name: Guard_Gus
+  m_EditorClassIdentifier: Assembly-CSharp::GuardArchetypeSO
+  id: g_gus
+  displayName: Gus
+  shape: 0
+  color: {r: 0.9490196, g: 0.75686276, b: 0.30588236, a: 1}
+  traits:
+  - {fileID: 11400000, guid: e4abdb6e30aea934cbfb74bf8a139c09, type: 2}
+  voiceLine: A gruff ex-bouncer who prices everything, including people.
+  baseSuspicion: 50
+  greetingLine: Name and business. Make it worth my time.
+  passLine: Fine. Go on through.
+  caughtLine: Nice try. I'm calling it in.
