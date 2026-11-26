@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dbbec53eb4ed6242a1db5d781d1bca4, type: 3}
+  m_Name: Trait_Lazy
+  m_EditorClassIdentifier: Assembly-CSharp::TraitSO
+  id: trait_lazy
+  displayName: Lazy
+  weakTactics:
+  - {fileID: 11400000, guid: 4d0d72f03f4c5cf45888cf1894c38f3d, type: 2}
+  weakClaims:
+  - {fileID: 11400000, guid: 7e456d6cf945c3b458740437d6df4f5b, type: 2}
+  resistedTactics:
+  - {fileID: 11400000, guid: 20d14970c2dffb74bb7fd9132f871bd5, type: 2}
+  - {fileID: 11400000, guid: edf2f7e207b2db946bbbb4bacc612215, type: 2}
+  resistedClaims: []
+  tellType: 2
+  tellDescription: yawning, slouching
+  tellBarks:
+  - Make it quick
+  - my shift ends soon.
+  - Ugh. Paperwork.

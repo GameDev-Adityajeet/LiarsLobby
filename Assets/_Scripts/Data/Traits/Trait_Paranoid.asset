@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dbbec53eb4ed6242a1db5d781d1bca4, type: 3}
+  m_Name: Trait_Paranoid
+  m_EditorClassIdentifier: Assembly-CSharp::TraitSO
+  id: trait_paranoid
+  displayName: Paranoid
+  weakTactics: []
+  weakClaims:
+  - {fileID: 11400000, guid: 75d85062aec402748931e81ebf36321a, type: 2}
+  - {fileID: 11400000, guid: 776dc3e8b7caf6342aa4edb076185837, type: 2}
+  resistedTactics:
+  - {fileID: 11400000, guid: 387df11dedeb0534d90d5cbd27b0b1c1, type: 2}
+  - {fileID: 11400000, guid: 004b5f10af6f36345ae593173bbf43af, type: 2}
+  resistedClaims: []
+  tellType: 1
+  tellDescription: twitching, scanning the room
+  tellBarks:
+  - Who sent you?
+  - Hands where I can see them.

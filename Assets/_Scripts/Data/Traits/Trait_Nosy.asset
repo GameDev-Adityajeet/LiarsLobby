@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dbbec53eb4ed6242a1db5d781d1bca4, type: 3}
+  m_Name: Trait_Nosy
+  m_EditorClassIdentifier: Assembly-CSharp::TraitSO
+  id: trait_nosy
+  displayName: Nosy
+  weakTactics:
+  - {fileID: 11400000, guid: edf2f7e207b2db946bbbb4bacc612215, type: 2}
+  weakClaims: []
+  resistedTactics: []
+  resistedClaims:
+  - {fileID: 11400000, guid: 776dc3e8b7caf6342aa4edb076185837, type: 2}
+  tellType: 5
+  tellDescription: leaning in, eager to hear more
+  tellBarks:
+  - Oh? Tell me more.
+  - I love a good secret.

@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dbbec53eb4ed6242a1db5d781d1bca4, type: 3}
+  m_Name: Trait_Vain
+  m_EditorClassIdentifier: Assembly-CSharp::TraitSO
+  id: trait_vain
+  displayName: Vain
+  weakTactics:
+  - {fileID: 11400000, guid: 20791398e4b5fec43b882e4d4c7ac8ed, type: 2}
+  weakClaims: []
+  resistedTactics:
+  - {fileID: 11400000, guid: 004b5f10af6f36345ae593173bbf43af, type: 2}
+  resistedClaims: []
+  tellType: 3
+  tellDescription: preening, checking a mirror
+  tellBarks:
+  - Notice anything different about me?
+  - Hold on, my hair.
