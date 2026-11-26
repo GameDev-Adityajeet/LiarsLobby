@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1246550823116182465}
   - component: {fileID: 3949805367871340554}
   - component: {fileID: 8017821840939831753}
+  - component: {fileID: 565740197654083189}
   m_Layer: 5
   m_Name: ChipButton
   m_TagString: Untagged
@@ -121,6 +122,27 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &565740197654083189
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 627751230673718904}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afe267ed0812d914e8d4deb5c63247a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChipView
+  button: {fileID: 8017821840939831753}
+  background: {fileID: 3949805367871340554}
+  label: {fileID: 1391991850533654192}
+  normalColor: {r: 0.22745098, g: 0.20784314, b: 0.3137255, a: 1}
+  selectedColor: {r: 0.9490196, g: 0.6627451, b: 0.23137255, a: 1}
+  lockedColor: {r: 0.14117648, g: 0.12941177, b: 0.1882353, a: 1}
+  normalTextColor: {r: 0.9607843, g: 0.9411765, b: 0.9019608, a: 1}
+  selectedTextColor: {r: 0.078431375, g: 0.07058824, b: 0.10980392, a: 1}
+  lockedTextColor: {r: 0.43529412, g: 0.41568628, b: 0.5019608, a: 1}
 --- !u!1 &6902984148743941921
 GameObject:
   m_ObjectHideFlags: 0
@@ -213,7 +235,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
+  m_fontSize: 22
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
