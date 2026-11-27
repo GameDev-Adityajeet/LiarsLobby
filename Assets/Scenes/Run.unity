@@ -218,9 +218,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 193479330}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6a191b52cade828448d46ac4226c80fa, type: 3}
+  m_Script: {fileID: 11500000, guid: 1b99a1c8791625a47adde3c9b40214f0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EncounterServiceSmokeTest
+  m_EditorClassIdentifier: Assembly-CSharp::RunLoopSmokeTest
   library: {fileID: 11400000, guid: 76c2af05acc29e04d871093e90a13eaa, type: 2}
   balance: {fileID: 11400000, guid: 58c3837f03fcf5f4395e3b6318ee47bd, type: 2}
 --- !u!1 &362205048
@@ -506,6 +506,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 399652127}
+  - component: {fileID: 399652128}
   m_Layer: 5
   m_Name: TopBar
   m_TagString: Untagged
@@ -535,6 +536,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -20}
   m_SizeDelta: {x: -80, y: 110}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &399652128
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 399652126}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdeb25db640aff3408c8ada7cd128e7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RunHudView
+  gateLabelText: {fileID: 690880470}
 --- !u!224 &406781472 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5725065926207817903, guid: 8a2534b794187694cba48570bea42da0, type: 3}
@@ -2709,6 +2723,54 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &1666593012
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1666593014}
+  - component: {fileID: 1666593013}
+  m_Layer: 0
+  m_Name: RunController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1666593013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1666593012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cbdb082211cda442ad7726b283518fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RunController
+  encounter: {fileID: 874300821}
+  hud: {fileID: 399652128}
+  secondsBetweenGates: 2.5
+  secondsBeforeNewRun: 6
+--- !u!4 &1666593014
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1666593012}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1670602907
 GameObject:
   m_ObjectHideFlags: 0
@@ -3389,7 +3451,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2114793227}
-  - component: {fileID: 2114793226}
+  - component: {fileID: 2114793228}
   m_Layer: 0
   m_Name: BootStrap
   m_TagString: Untagged
@@ -3397,23 +3459,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &2114793226
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2114793225}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 42b9e9b7260490c4b95310789ae0197e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GateSceneBootstrap
-  library: {fileID: 11400000, guid: 76c2af05acc29e04d871093e90a13eaa, type: 2}
-  balance: {fileID: 11400000, guid: 58c3837f03fcf5f4395e3b6318ee47bd, type: 2}
-  encounter: {fileID: 874300821}
-  playerRep: 0
-  secondsBetweenGates: 3
 --- !u!4 &2114793227
 Transform:
   m_ObjectHideFlags: 0
@@ -3429,6 +3474,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2114793228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2114793225}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 336c95899bd0f45459e4066ef4ebfd6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RunSceneBootstrap
+  library: {fileID: 11400000, guid: 76c2af05acc29e04d871093e90a13eaa, type: 2}
+  balance: {fileID: 11400000, guid: 58c3837f03fcf5f4395e3b6318ee47bd, type: 2}
+  encounter: {fileID: 874300821}
+  run: {fileID: 1666593013}
+  playerRep: 0
+  gatesPerRun: 4
+  logAttempts: 1
 --- !u!1001 &2166977291085172810
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3537,5 +3601,6 @@ SceneRoots:
   - {fileID: 619394802}
   - {fileID: 2166977291085172810}
   - {fileID: 1384673619}
+  - {fileID: 1666593014}
   - {fileID: 2114793227}
   - {fileID: 193479332}

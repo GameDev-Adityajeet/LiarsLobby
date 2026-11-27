@@ -12,6 +12,8 @@ public sealed class EncounterService
     private readonly IContentRepository<TacticSO> _tactics;
     private readonly ILieLedgerReader _ledger;
 
+    public event Action<GateAttemptOutcome> AttemptCompleted;
+
     public EncounterService(
         IJudge judge,
         SuspicionCalculator calculator,
@@ -86,6 +88,10 @@ public sealed class EncounterService
         GateEvaluation evaluation = session.ApplyAttempt(input, result, change);
         GateAttemptRecord record = session.Attempts[session.Attempts.Count - 1];
 
-        return new GateAttemptOutcome(result, change, record, evaluation);
+        GateAttemptOutcome outcome = new GateAttemptOutcome(result, change, record, evaluation);
+
+        AttemptCompleted?.Invoke(outcome);
+
+        return outcome;
     }
 }
