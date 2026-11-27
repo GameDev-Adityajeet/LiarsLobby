@@ -10,10 +10,12 @@ public class RunSceneBootstrap : MonoBehaviour
     [Header("Scene")]
     [SerializeField] private EncounterController encounter;
     [SerializeField] private RunController run;
+    [SerializeField] private ThinkTimerDriver timerDriver;
 
     [Header("Playtest settings")]
     [SerializeField, Min(0)] private int playerRep = 0;
     [SerializeField, Min(1)] private int gatesPerRun = 4;
+    [SerializeField, Min(0f)] private float thinkTimeOverride = 0f;
     [SerializeField] private bool logAttempts = true;
 
     private LieLedger _ledger;
@@ -22,7 +24,7 @@ public class RunSceneBootstrap : MonoBehaviour
 
     private void Start()
     {
-        if (library == null || balance == null || encounter == null || run == null)
+        if (library == null || balance == null || encounter == null || run == null || timerDriver == null)
         {
             Debug.LogError("RunSceneBootstrap is missing a reference.", this);
             return;
@@ -51,7 +53,7 @@ public class RunSceneBootstrap : MonoBehaviour
             _ledger);
 
         IGuardSelector selector = new ShuffleGuardSelector(new System.Random());
-        _flow = new RunFlow(library.Guards, selector, _ledger, gatesPerRun);
+        _flow = new RunFlow(library.Guards, selector, _ledger, gatesPerRun, balance.MaxStrikes);
 
         _service.AttemptCompleted += _flow.RecordAttempt;
 
@@ -60,8 +62,12 @@ public class RunSceneBootstrap : MonoBehaviour
             _service.AttemptCompleted += LogAttempt;
         }
 
+        float thinkTime = thinkTimeOverride > 0f ? thinkTimeOverride : balance.ThinkTimeSeconds;
+        ThinkTimer timer = new ThinkTimer(thinkTime, balance.LowTimeSeconds);
+
+        timerDriver.Initialize(timer);
         encounter.Initialize(_service);
-        run.Initialize(_flow, library.Claims, library.Tactics, new FixedPlayerProgress(playerRep));
+        run.Initialize(_flow, library.Claims, library.Tactics, new FixedPlayerProgress(playerRep), timer);
         run.StartRun();
     }
 

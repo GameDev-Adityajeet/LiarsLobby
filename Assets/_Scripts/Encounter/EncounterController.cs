@@ -154,4 +154,27 @@ public class EncounterController : MonoBehaviour
         int total = _session.AttemptsUsed + _session.AttemptsRemaining;
         attemptsText.text = "Attempt " + _session.NextAttemptNumber + "/" + total;
     }
+    
+    public bool IsAwaitingInput => _session != null && !_session.IsFinished && !IsBusy;
+
+    public void ShowTimeUp()
+    {
+        if (_session == null)
+        {
+            return;
+        }
+
+        if (_attemptRoutine != null)
+        {
+            StopCoroutine(_attemptRoutine);
+            _attemptRoutine = null;
+        }
+
+        IsBusy = true;
+        choicePanel.SetInteractable(false);
+        attemptsText.text = string.Empty;
+
+        guardView.Say(_session.Guard.CaughtLine);
+        resultBanner.ShowTimeUp(GateVerdictDescriber.Describe(new GateEvaluation(GateOutcome.Caught, GateOutcomeReason.TimedOut)));
+    }
 }

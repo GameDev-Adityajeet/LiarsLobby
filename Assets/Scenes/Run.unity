@@ -218,9 +218,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 193479330}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1b99a1c8791625a47adde3c9b40214f0, type: 3}
+  m_Script: {fileID: 11500000, guid: b9acb5a6d50273441a46825241836b60, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RunLoopSmokeTest
+  m_EditorClassIdentifier: Assembly-CSharp::ThinkTimerSmokeTest
   library: {fileID: 11400000, guid: 76c2af05acc29e04d871093e90a13eaa, type: 2}
   balance: {fileID: 11400000, guid: 58c3837f03fcf5f4395e3b6318ee47bd, type: 2}
 --- !u!1 &362205048
@@ -549,6 +549,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RunHudView
   gateLabelText: {fileID: 690880470}
+  strikesText: {fileID: 370623278}
+  noStrikesColor: {r: 0.6392157, g: 0.62352943, b: 0.70980394, a: 1}
+  maxStrikesColor: {r: 0.89411765, g: 0.34117648, b: 0.18039216, a: 1}
+  timerText: {fileID: 362205050}
+  timerNormalColor: {r: 0.9607843, g: 0.9411765, b: 0.9019608, a: 1}
+  timerLowColor: {r: 0.89411765, g: 0.34117648, b: 0.18039216, a: 1}
 --- !u!224 &406781472 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5725065926207817903, guid: 8a2534b794187694cba48570bea42da0, type: 3}
@@ -2733,6 +2739,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1666593014}
   - component: {fileID: 1666593013}
+  - component: {fileID: 1666593015}
   m_Layer: 0
   m_Name: RunController
   m_TagString: Untagged
@@ -2771,6 +2778,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1666593015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1666593012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41f04ab3a9020ca47b31162bb10a49c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThinkTimerDriver
+  encounter: {fileID: 874300821}
+  maxStepSeconds: 0.25
 --- !u!1 &1670602907
 GameObject:
   m_ObjectHideFlags: 0
@@ -3490,8 +3511,10 @@ MonoBehaviour:
   balance: {fileID: 11400000, guid: 58c3837f03fcf5f4395e3b6318ee47bd, type: 2}
   encounter: {fileID: 874300821}
   run: {fileID: 1666593013}
+  timerDriver: {fileID: 1666593015}
   playerRep: 0
   gatesPerRun: 4
+  thinkTimeOverride: 0
   logAttempts: 1
 --- !u!1001 &2166977291085172810
 PrefabInstance:

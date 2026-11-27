@@ -11,11 +11,14 @@ public class GameBalanceSO : ScriptableObject
     [SerializeField, Min(0)] private int memoryContradictionPenalty = 20;
     [SerializeField, Min(0)] private int claimReusePenalty = 15;
 
-    [Header("Gate outcome (used from Step 10)")]
+    [Header("Gate outcome")]
     [SerializeField, Min(1)] private int maxAttempts = 2;
     [SerializeField] private int passThreshold = 0;
     [SerializeField] private int caughtThreshold = 100;
     [SerializeField] private int decisionLine = 50;
+
+    [Header("Run rules")]
+    [SerializeField, Min(1)] private int maxStrikes = 3;
 
     public int PlausibilityMultiplier => plausibilityMultiplier;
     public int WeaknessBonus => weaknessBonus;
@@ -28,4 +31,14 @@ public class GameBalanceSO : ScriptableObject
     public int PassThreshold => passThreshold;
     public int CaughtThreshold => caughtThreshold;
     public int DecisionLine => decisionLine;
+
+    public int MaxStrikes => maxStrikes;
+    
+    
+    [Header("Think timer")]
+    [SerializeField, Min(1f)] private float thinkTimeSeconds = 60f;
+    [SerializeField, Min(0f)] private float lowTimeSeconds = 10f;
+
+    public float ThinkTimeSeconds => thinkTimeSeconds;
+    public float LowTimeSeconds => lowTimeSeconds;
 }

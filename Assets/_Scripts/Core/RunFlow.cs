@@ -7,6 +7,7 @@ public sealed class RunFlow
     private readonly IGuardSelector _selector;
     private readonly ILieLedgerWriter _ledger;
     private readonly int _gatesPerRun;
+    private readonly int _maxStrikes;
 
     public RunSession Current { get; private set; }
 
@@ -19,7 +20,8 @@ public sealed class RunFlow
         IContentRepository<GuardArchetypeSO> roster,
         IGuardSelector selector,
         ILieLedgerWriter ledger,
-        int gatesPerRun)
+        int gatesPerRun,
+        int maxStrikes)
     {
         _roster = roster ?? throw new ArgumentNullException(nameof(roster));
         _selector = selector ?? throw new ArgumentNullException(nameof(selector));
@@ -30,14 +32,20 @@ public sealed class RunFlow
             throw new ArgumentOutOfRangeException(nameof(gatesPerRun), "A run needs at least one gate.");
         }
 
+        if (maxStrikes < 1)
+        {
+            throw new ArgumentOutOfRangeException(nameof(maxStrikes), "At least one strike must be allowed.");
+        }
+
         _gatesPerRun = gatesPerRun;
+        _maxStrikes = maxStrikes;
     }
 
     public RunSession StartRun()
     {
         IReadOnlyList<GuardArchetypeSO> guards = _selector.Select(_roster.All, _gatesPerRun);
 
-        Current = new RunSession(guards);
+        Current = new RunSession(guards, _maxStrikes);
         _ledger.Reset();
 
         RunStarted?.Invoke(Current);
@@ -86,5 +94,14 @@ public sealed class RunFlow
         {
             throw new InvalidOperationException("Start a run first.");
         }
+    }
+    
+    public void TimeOut(GateSession session)
+    {
+        RequireRun();
+
+        Current.TimeOut(session);
+        GateCompleted?.Invoke(Current, session);
+        RunCompleted?.Invoke(Current);
     }
 }

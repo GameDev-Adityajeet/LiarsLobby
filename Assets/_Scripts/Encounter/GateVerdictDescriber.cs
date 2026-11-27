@@ -10,9 +10,17 @@ public static class GateVerdictDescriber
                     : "They're not convinced, but they let you through.";
 
             case GateOutcome.Caught:
-                return evaluation.Reason == GateOutcomeReason.MeterFilled
-                    ? "Your story fell apart completely."
-                    : "They didn't buy it.";
+                if (evaluation.Reason == GateOutcomeReason.MeterFilled)
+                {
+                    return "Your story fell apart completely.";
+                }
+
+                if (evaluation.Reason == GateOutcomeReason.TimedOut)
+                {
+                    return "You hesitated too long. They've had enough.";
+                }
+
+                return "They didn't buy it.";
 
             default:
                 return string.Empty;

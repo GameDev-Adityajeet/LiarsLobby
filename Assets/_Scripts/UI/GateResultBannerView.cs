@@ -106,4 +106,24 @@ public class GateResultBannerView : MonoBehaviour
         float u = t - 1f;
         return 1f + c3 * u * u * u + c1 * u * u;
     }
+    
+    public void ShowTimeUp(string reason)
+    {
+        if (_group == null)
+        {
+            return;
+        }
+
+        titleText.text = "TIME'S UP";
+        reasonText.text = reason ?? string.Empty;
+        background.color = caughtColor;
+        _group.alpha = 1f;
+
+        if (_pop != null)
+        {
+            StopCoroutine(_pop);
+        }
+
+        _pop = StartCoroutine(PopRoutine());
+    }
 }

@@ -17,6 +17,7 @@ public class RunController : MonoBehaviour
     private IContentRepository<ClaimSO> _claims;
     private IContentRepository<TacticSO> _tactics;
     private IPlayerProgress _progress;
+    private ThinkTimer _timer;
     private Coroutine _pending;
 
     private void Awake()
@@ -36,7 +37,8 @@ public class RunController : MonoBehaviour
         RunFlow flow,
         IContentRepository<ClaimSO> claims,
         IContentRepository<TacticSO> tactics,
-        IPlayerProgress progress)
+        IPlayerProgress progress,
+        ThinkTimer timer)
     {
         if (encounter == null || hud == null)
         {
@@ -50,9 +52,12 @@ public class RunController : MonoBehaviour
         _claims = claims ?? throw new ArgumentNullException(nameof(claims));
         _tactics = tactics ?? throw new ArgumentNullException(nameof(tactics));
         _progress = progress ?? throw new ArgumentNullException(nameof(progress));
+        _timer = timer ?? throw new ArgumentNullException(nameof(timer));
 
+        _flow.RunStarted += OnRunStarted;
         _flow.GateStarted += OnGateStarted;
         _flow.RunCompleted += OnRunCompleted;
+        _timer.Expired += OnTimeExpired;
         encounter.GateFinished += OnGateFinished;
     }
 
@@ -68,6 +73,14 @@ public class RunController : MonoBehaviour
 
         _flow.StartRun();
         _flow.BeginNextGate();
+    }
+
+    private void OnRunStarted(RunSession run)
+    {
+        _timer.Reset();
+
+        hud.BindStrikes(run.Strikes);
+        hud.BindTimer(_timer);
     }
 
     private void OnGateStarted(RunSession run, GuardArchetypeSO guard)
@@ -89,6 +102,28 @@ public class RunController : MonoBehaviour
 
         CancelPending();
         _pending = StartCoroutine(ContinueAfter(delay, runIsOver));
+    }
+
+    private void OnTimeExpired()
+    {
+        if (_flow == null || _flow.Current == null)
+        {
+            return;
+        }
+
+        RunSession run = _flow.Current;
+        GateSession session = encounter.Session;
+
+        if (run.Status != RunStatus.InProgress || !run.IsGateInProgress || session == null || session.IsFinished)
+        {
+            return;
+        }
+
+        encounter.ShowTimeUp();
+        _flow.TimeOut(session);
+
+        CancelPending();
+        _pending = StartCoroutine(ContinueAfter(secondsBeforeNewRun, true));
     }
 
     private void OnRunCompleted(RunSession run)
@@ -126,8 +161,14 @@ public class RunController : MonoBehaviour
     {
         if (_flow != null)
         {
+            _flow.RunStarted -= OnRunStarted;
             _flow.GateStarted -= OnGateStarted;
             _flow.RunCompleted -= OnRunCompleted;
+        }
+
+        if (_timer != null)
+        {
+            _timer.Expired -= OnTimeExpired;
         }
 
         if (encounter != null)
@@ -146,6 +187,20 @@ public class RunController : MonoBehaviour
             parts.Add(gate.Guard.DisplayName + " " + verdict);
         }
 
-        Debug.Log("RUN COMPLETE: " + run.PassedCount + "/" + run.GateCount + " passed | " + string.Join(", ", parts));
+        string title = "RUN COMPLETE";
+
+        if (run.EndReason == RunEndReason.OutOfStrikes)
+        {
+            title = "RUN FAILED (out of strikes)";
+        }
+        else if (run.EndReason == RunEndReason.TimeUp)
+        {
+            title = "RUN FAILED (time ran out)";
+        }
+
+        Debug.Log(
+            title + ": " + run.PassedCount + " passed, " + run.CaughtCount + " caught"
+            + " | strikes " + run.Strikes.Count + "/" + run.Strikes.Max
+            + " | " + string.Join(", ", parts));
     }
 }

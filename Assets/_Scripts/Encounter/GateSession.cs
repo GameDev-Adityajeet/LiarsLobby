@@ -86,4 +86,17 @@ public sealed class GateSession
 
         return Evaluation;
     }
+    
+    public GateEvaluation Forfeit()
+    {
+        if (IsFinished)
+        {
+            throw new InvalidOperationException("This gate is already finished.");
+        }
+
+        Evaluation = new GateEvaluation(GateOutcome.Caught, GateOutcomeReason.TimedOut);
+        Finished?.Invoke(Evaluation);
+
+        return Evaluation;
+    }
 }

@@ -5,11 +5,14 @@ public sealed class RunSession
 {
     private readonly List<GuardArchetypeSO> _guards;
     private readonly List<GateSession> _finishedGates = new List<GateSession>();
+    private readonly StrikeCounter _strikes;
     private int _startedGates;
 
     public IReadOnlyList<GuardArchetypeSO> Guards => _guards;
     public IReadOnlyList<GateSession> FinishedGates => _finishedGates;
+    public IStrikeSource Strikes => _strikes;
     public RunStatus Status { get; private set; } = RunStatus.NotStarted;
+    public RunEndReason EndReason { get; private set; } = RunEndReason.None;
 
     public int GateCount => _guards.Count;
     public int CurrentGateNumber => _startedGates;
@@ -22,7 +25,7 @@ public sealed class RunSession
     public int PassedCount => CountOutcome(GateOutcome.Passed);
     public int CaughtCount => CountOutcome(GateOutcome.Caught);
 
-    public RunSession(IReadOnlyList<GuardArchetypeSO> guards)
+    public RunSession(IReadOnlyList<GuardArchetypeSO> guards, int maxStrikes)
     {
         if (guards == null)
         {
@@ -43,13 +46,15 @@ public sealed class RunSession
                 throw new ArgumentException("A run cannot contain an empty guard slot.", nameof(guards));
             }
         }
+
+        _strikes = new StrikeCounter(maxStrikes);
     }
 
     public GuardArchetypeSO BeginNextGate()
     {
         if (Status == RunStatus.Completed)
         {
-            throw new InvalidOperationException("This run is already completed.");
+            throw new InvalidOperationException("This run is already over.");
         }
 
         if (IsGateInProgress)
@@ -88,10 +93,25 @@ public sealed class RunSession
 
         _finishedGates.Add(session);
 
-        if (_finishedGates.Count == _guards.Count)
+        if (session.Evaluation.Outcome == GateOutcome.Caught)
         {
-            Status = RunStatus.Completed;
+            _strikes.AddStrike();
         }
+
+        if (_strikes.IsOut)
+        {
+            End(RunEndReason.OutOfStrikes);
+        }
+        else if (_finishedGates.Count == _guards.Count)
+        {
+            End(RunEndReason.AllGatesPlayed);
+        }
+    }
+
+    private void End(RunEndReason reason)
+    {
+        Status = RunStatus.Completed;
+        EndReason = reason;
     }
 
     private int CountOutcome(GateOutcome outcome)
@@ -107,5 +127,39 @@ public sealed class RunSession
         }
 
         return count;
+    }
+    
+    public void TimeOut(GateSession session)
+    {
+        if (session == null)
+        {
+            throw new ArgumentNullException(nameof(session));
+        }
+
+        if (Status == RunStatus.Completed)
+        {
+            throw new InvalidOperationException("This run is already over.");
+        }
+
+        if (!IsGateInProgress)
+        {
+            throw new InvalidOperationException("No gate is in progress.");
+        }
+
+        if (session.Guard != CurrentGuard)
+        {
+            throw new ArgumentException("That gate belongs to a different guard.", nameof(session));
+        }
+
+        if (session.IsFinished)
+        {
+            throw new ArgumentException("That gate already finished, so it cannot time out.", nameof(session));
+        }
+
+        session.Forfeit();
+        _finishedGates.Add(session);
+        _strikes.AddStrike();
+
+        End(RunEndReason.TimeUp);
     }
 }

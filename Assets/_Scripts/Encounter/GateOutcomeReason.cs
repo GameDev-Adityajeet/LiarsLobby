@@ -3,5 +3,6 @@ public enum GateOutcomeReason
     None,
     MeterEmptied,
     MeterFilled,
-    GuardDecided
+    GuardDecided,
+    TimedOut
 }
