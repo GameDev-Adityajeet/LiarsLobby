@@ -11,6 +11,7 @@ public class RunSceneBootstrap : MonoBehaviour
     [SerializeField] private EncounterController encounter;
     [SerializeField] private RunController run;
     [SerializeField] private ThinkTimerDriver timerDriver;
+    [SerializeField] private RunResultsView resultsView;
 
     [Header("Playtest settings")]
     [SerializeField, Min(0)] private int playerRep = 0;
@@ -24,7 +25,8 @@ public class RunSceneBootstrap : MonoBehaviour
 
     private void Start()
     {
-        if (library == null || balance == null || encounter == null || run == null || timerDriver == null)
+        if (library == null || balance == null || encounter == null || run == null
+            || timerDriver == null || resultsView == null)
         {
             Debug.LogError("RunSceneBootstrap is missing a reference.", this);
             return;
@@ -65,9 +67,26 @@ public class RunSceneBootstrap : MonoBehaviour
         float thinkTime = thinkTimeOverride > 0f ? thinkTimeOverride : balance.ThinkTimeSeconds;
         ThinkTimer timer = new ThinkTimer(thinkTime, balance.LowTimeSeconds);
 
+        IRunRewardCalculator rewards = new RunRewardCalculator(
+            balance.RepPerPass,
+            balance.FavorsPerPass,
+            balance.VaultBonusRep,
+            balance.VaultBonusFavors);
+
+        IRunRecapBuilder recapBuilder = new RunRecapBuilder(rewards);
+
         timerDriver.Initialize(timer);
         encounter.Initialize(_service);
-        run.Initialize(_flow, library.Claims, library.Tactics, new FixedPlayerProgress(playerRep), timer);
+
+        run.Initialize(
+            _flow,
+            library.Claims,
+            library.Tactics,
+            new FixedPlayerProgress(playerRep),
+            timer,
+            recapBuilder,
+            resultsView);
+
         run.StartRun();
     }
 

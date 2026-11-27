@@ -11,13 +11,15 @@ public class RunController : MonoBehaviour
 
     [Header("Timing")]
     [SerializeField, Min(0f)] private float secondsBetweenGates = 2.5f;
-    [SerializeField, Min(0f)] private float secondsBeforeNewRun = 6f;
+    [SerializeField, Min(0f)] private float secondsBeforeResults = 2.5f;
 
     private RunFlow _flow;
     private IContentRepository<ClaimSO> _claims;
     private IContentRepository<TacticSO> _tactics;
     private IPlayerProgress _progress;
     private ThinkTimer _timer;
+    private IRunRecapBuilder _recapBuilder;
+    private IRunResultsPresenter _results;
     private Coroutine _pending;
 
     private void Awake()
@@ -38,7 +40,9 @@ public class RunController : MonoBehaviour
         IContentRepository<ClaimSO> claims,
         IContentRepository<TacticSO> tactics,
         IPlayerProgress progress,
-        ThinkTimer timer)
+        ThinkTimer timer,
+        IRunRecapBuilder recapBuilder,
+        IRunResultsPresenter results)
     {
         if (encounter == null || hud == null)
         {
@@ -53,10 +57,11 @@ public class RunController : MonoBehaviour
         _tactics = tactics ?? throw new ArgumentNullException(nameof(tactics));
         _progress = progress ?? throw new ArgumentNullException(nameof(progress));
         _timer = timer ?? throw new ArgumentNullException(nameof(timer));
+        _recapBuilder = recapBuilder ?? throw new ArgumentNullException(nameof(recapBuilder));
+        _results = results ?? throw new ArgumentNullException(nameof(results));
 
         _flow.RunStarted += OnRunStarted;
         _flow.GateStarted += OnGateStarted;
-        _flow.RunCompleted += OnRunCompleted;
         _timer.Expired += OnTimeExpired;
         encounter.GateFinished += OnGateFinished;
     }
@@ -70,6 +75,7 @@ public class RunController : MonoBehaviour
         }
 
         CancelPending();
+        _results.Hide();
 
         _flow.StartRun();
         _flow.BeginNextGate();
@@ -98,10 +104,9 @@ public class RunController : MonoBehaviour
         _flow.CompleteGate(session);
 
         bool runIsOver = _flow.Current.Status == RunStatus.Completed;
-        float delay = runIsOver ? secondsBeforeNewRun : secondsBetweenGates;
 
         CancelPending();
-        _pending = StartCoroutine(ContinueAfter(delay, runIsOver));
+        _pending = StartCoroutine(AfterGate(runIsOver));
     }
 
     private void OnTimeExpired()
@@ -123,29 +128,29 @@ public class RunController : MonoBehaviour
         _flow.TimeOut(session);
 
         CancelPending();
-        _pending = StartCoroutine(ContinueAfter(secondsBeforeNewRun, true));
+        _pending = StartCoroutine(AfterGate(true));
     }
 
-    private void OnRunCompleted(RunSession run)
+    private IEnumerator AfterGate(bool runIsOver)
     {
-        LogRunSummary(run);
-        Debug.Log("Next run starts in " + secondsBeforeNewRun + " seconds.");
-    }
-
-    private IEnumerator ContinueAfter(float seconds, bool startNewRun)
-    {
-        yield return new WaitForSecondsRealtime(seconds);
+        yield return new WaitForSecondsRealtime(runIsOver ? secondsBeforeResults : secondsBetweenGates);
 
         _pending = null;
 
-        if (startNewRun)
+        if (runIsOver)
         {
-            StartRun();
+            ShowResults();
         }
         else
         {
             _flow.BeginNextGate();
         }
+    }
+
+    private void ShowResults()
+    {
+        RunRecap recap = _recapBuilder.Build(_flow.Current);
+        _results.Show(recap, StartRun);
     }
 
     private void CancelPending()
@@ -163,7 +168,6 @@ public class RunController : MonoBehaviour
         {
             _flow.RunStarted -= OnRunStarted;
             _flow.GateStarted -= OnGateStarted;
-            _flow.RunCompleted -= OnRunCompleted;
         }
 
         if (_timer != null)
@@ -175,32 +179,5 @@ public class RunController : MonoBehaviour
         {
             encounter.GateFinished -= OnGateFinished;
         }
-    }
-
-    private static void LogRunSummary(RunSession run)
-    {
-        List<string> parts = new List<string>();
-
-        foreach (GateSession gate in run.FinishedGates)
-        {
-            string verdict = gate.Evaluation.Outcome == GateOutcome.Passed ? "PASS" : "CAUGHT";
-            parts.Add(gate.Guard.DisplayName + " " + verdict);
-        }
-
-        string title = "RUN COMPLETE";
-
-        if (run.EndReason == RunEndReason.OutOfStrikes)
-        {
-            title = "RUN FAILED (out of strikes)";
-        }
-        else if (run.EndReason == RunEndReason.TimeUp)
-        {
-            title = "RUN FAILED (time ran out)";
-        }
-
-        Debug.Log(
-            title + ": " + run.PassedCount + " passed, " + run.CaughtCount + " caught"
-            + " | strikes " + run.Strikes.Count + "/" + run.Strikes.Max
-            + " | " + string.Join(", ", parts));
     }
 }

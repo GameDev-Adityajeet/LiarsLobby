@@ -41,4 +41,15 @@ public class GameBalanceSO : ScriptableObject
 
     public float ThinkTimeSeconds => thinkTimeSeconds;
     public float LowTimeSeconds => lowTimeSeconds;
+    
+    [Header("Run rewards")]
+    [SerializeField, Min(0)] private int repPerPass = 10;
+    [SerializeField, Min(0)] private int favorsPerPass = 10;
+    [SerializeField, Min(0)] private int vaultBonusRep = 15;
+    [SerializeField, Min(0)] private int vaultBonusFavors = 20;
+
+    public int RepPerPass => repPerPass;
+    public int FavorsPerPass => favorsPerPass;
+    public int VaultBonusRep => vaultBonusRep;
+    public int VaultBonusFavors => vaultBonusFavors;
 }

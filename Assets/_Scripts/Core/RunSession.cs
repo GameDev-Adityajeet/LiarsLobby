@@ -162,4 +162,6 @@ public sealed class RunSession
 
         End(RunEndReason.TimeUp);
     }
+    
+    public bool VaultCracked => Status == RunStatus.Completed && EndReason == RunEndReason.AllGatesPlayed && PassedCount == _guards.Count;
 }
