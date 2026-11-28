@@ -494,11 +494,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 193479330}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 03b4f04a9dfa2474c88e89b9ea8d7f46, type: 3}
+  m_Script: {fileID: 11500000, guid: 08c279d3beb609e48a34e6ac4e68244b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ResultsSmokeTest
+  m_EditorClassIdentifier: Assembly-CSharp::GuardPersonalitySmokeTest
   library: {fileID: 11400000, guid: 76c2af05acc29e04d871093e90a13eaa, type: 2}
-  balance: {fileID: 11400000, guid: 58c3837f03fcf5f4395e3b6318ee47bd, type: 2}
 --- !u!1 &238562069
 GameObject:
   m_ObjectHideFlags: 0
@@ -3917,6 +3916,7 @@ GameObject:
   - component: {fileID: 1666593014}
   - component: {fileID: 1666593013}
   - component: {fileID: 1666593015}
+  - component: {fileID: 1666593016}
   m_Layer: 0
   m_Name: RunController
   m_TagString: Untagged
@@ -3969,6 +3969,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThinkTimerDriver
   encounter: {fileID: 874300821}
   maxStepSeconds: 0.25
+--- !u!114 &1666593016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1666593012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 755d513f65432a54cb902b0b067467b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IdleBarkDriver
+  encounter: {fileID: 874300821}
+  guardView: {fileID: 712148579}
+  secondsBetweenBarks: 9
 --- !u!1 &1670602907
 GameObject:
   m_ObjectHideFlags: 0
@@ -4910,6 +4925,7 @@ MonoBehaviour:
   run: {fileID: 1666593013}
   timerDriver: {fileID: 1666593015}
   resultsView: {fileID: 1033155024}
+  idleBarkDriver: {fileID: 1666593016}
   playerRep: 0
   gatesPerRun: 4
   thinkTimeOverride: 0

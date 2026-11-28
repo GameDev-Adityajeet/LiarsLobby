@@ -12,6 +12,7 @@ public class RunSceneBootstrap : MonoBehaviour
     [SerializeField] private RunController run;
     [SerializeField] private ThinkTimerDriver timerDriver;
     [SerializeField] private RunResultsView resultsView;
+    [SerializeField] private IdleBarkDriver idleBarkDriver;
 
     [Header("Playtest settings")]
     [SerializeField, Min(0)] private int playerRep = 0;
@@ -22,11 +23,12 @@ public class RunSceneBootstrap : MonoBehaviour
     private LieLedger _ledger;
     private EncounterService _service;
     private RunFlow _flow;
+    private RunRewardGranter _granter;
 
     private void Start()
     {
         if (library == null || balance == null || encounter == null || run == null
-            || timerDriver == null || resultsView == null)
+            || timerDriver == null || resultsView == null || idleBarkDriver == null)
         {
             Debug.LogError("RunSceneBootstrap is missing a reference.", this);
             return;
@@ -38,7 +40,7 @@ public class RunSceneBootstrap : MonoBehaviour
             return;
         }
 
-        IJudge judge = new RuleJudge(new CannedReplyProvider());
+        IJudge judge = new RuleJudge(new PersonalityReplyProvider(GuardDialogueCatalog.CreateDefault(), new CannedReplyProvider()));
         SuspicionCalculator calculator = new SuspicionCalculator(SuspicionRuleSet.CreateDefault(balance));
         GateRules rules = GateRules.FromBalance(balance);
         IGateOutcomeEvaluator evaluator = new GateOutcomeEvaluator(rules);
@@ -75,14 +77,31 @@ public class RunSceneBootstrap : MonoBehaviour
 
         IRunRecapBuilder recapBuilder = new RunRecapBuilder(rewards);
 
+        ISaveService save = new SaveService(new PlayerPrefsSaveStorage(), new JsonSaveSerializer(), SaveKeys.PlayerSave);
+        SaveLoadResult loadResult = save.Load();
+
+        PlayerProgressService progress = new PlayerProgressService(save);
+        _granter = new RunRewardGranter(_flow, rewards, progress);
+
+        Debug.Log("SAVE | " + loadResult + " | Rep " + progress.Rep + " | Favors " + progress.Favors
+            + " | runs played " + progress.RunsPlayed);
+
+        IPlayerProgress chipProgress = progress;
+
+        if (playerRep > 0)
+        {
+            chipProgress = new BonusRepProgress(progress, playerRep);
+        }
+
         timerDriver.Initialize(timer);
+        idleBarkDriver.Initialize(new TraitBarkSource());
         encounter.Initialize(_service);
 
         run.Initialize(
             _flow,
             library.Claims,
             library.Tactics,
-            new FixedPlayerProgress(playerRep),
+            chipProgress,
             timer,
             recapBuilder,
             resultsView);
@@ -96,6 +115,12 @@ public class RunSceneBootstrap : MonoBehaviour
         {
             _service.AttemptCompleted -= _flow.RecordAttempt;
             _service.AttemptCompleted -= LogAttempt;
+        }
+
+        if (_granter != null)
+        {
+            _granter.Dispose();
+            _granter = null;
         }
     }
 
