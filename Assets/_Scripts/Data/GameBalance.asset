@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 35eb8e7a2a8e6934b929d6551fbd74e7, type: 3}
   m_Name: GameBalance
   m_EditorClassIdentifier: Assembly-CSharp::GameBalanceSO
-  plausibilityMultiplier: 3
-  weaknessBonus: 25
+  plausibilityMultiplier: 2
+  weaknessBonus: 40
   resistancePenalty: 25
   ledgerContradictionPenalty: 30
   memoryContradictionPenalty: 20
@@ -22,3 +22,10 @@ MonoBehaviour:
   passThreshold: 0
   caughtThreshold: 100
   decisionLine: 50
+  maxStrikes: 3
+  thinkTimeSeconds: 60
+  lowTimeSeconds: 10
+  repPerPass: 10
+  favorsPerPass: 10
+  vaultBonusRep: 15
+  vaultBonusFavors: 20
