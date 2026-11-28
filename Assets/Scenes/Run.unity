@@ -4926,6 +4926,7 @@ MonoBehaviour:
   timerDriver: {fileID: 1666593015}
   resultsView: {fileID: 1033155024}
   idleBarkDriver: {fileID: 1666593016}
+  guardView: {fileID: 712148579}
   playerRep: 0
   gatesPerRun: 4
   thinkTimeOverride: 0

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 public static class SaveKeys
 {
@@ -11,6 +12,7 @@ public sealed class SaveData
 {
     public const int CurrentVersion = 1;
     public const int MaxCounter = 999999;
+    public const int MaxGuardMemories = 64;
 
     public int version = CurrentVersion;
     public int rep;
@@ -19,6 +21,7 @@ public sealed class SaveData
     public int gatesPassed;
     public int gatesCaught;
     public int vaultsCracked;
+    public List<GuardMemory> guardMemories = new List<GuardMemory>();
 
     public void Sanitize()
     {
@@ -29,6 +32,7 @@ public sealed class SaveData
         gatesPassed = Limit(gatesPassed);
         gatesCaught = Limit(gatesCaught);
         vaultsCracked = Limit(vaultsCracked);
+        guardMemories = CleanMemories(guardMemories);
     }
 
     private static int Limit(int value)
@@ -39,5 +43,40 @@ public sealed class SaveData
         }
 
         return value > MaxCounter ? MaxCounter : value;
+    }
+
+    private static List<GuardMemory> CleanMemories(List<GuardMemory> source)
+    {
+        List<GuardMemory> clean = new List<GuardMemory>();
+        HashSet<string> seen = new HashSet<string>();
+
+        if (source == null)
+        {
+            return clean;
+        }
+
+        foreach (GuardMemory memory in source)
+        {
+            if (memory == null)
+            {
+                continue;
+            }
+
+            memory.Sanitize();
+
+            if (string.IsNullOrWhiteSpace(memory.guardId) || !seen.Add(memory.guardId))
+            {
+                continue;
+            }
+
+            clean.Add(memory);
+
+            if (clean.Count >= MaxGuardMemories)
+            {
+                break;
+            }
+        }
+
+        return clean;
     }
 }

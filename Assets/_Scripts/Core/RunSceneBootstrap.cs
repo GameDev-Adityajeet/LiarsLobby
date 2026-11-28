@@ -13,6 +13,7 @@ public class RunSceneBootstrap : MonoBehaviour
     [SerializeField] private ThinkTimerDriver timerDriver;
     [SerializeField] private RunResultsView resultsView;
     [SerializeField] private IdleBarkDriver idleBarkDriver;
+    [SerializeField] private GuardView guardView;
 
     [Header("Playtest settings")]
     [SerializeField, Min(0)] private int playerRep = 0;
@@ -24,11 +25,13 @@ public class RunSceneBootstrap : MonoBehaviour
     private EncounterService _service;
     private RunFlow _flow;
     private RunRewardGranter _granter;
+    private GuardMemoryRecorder _recorder;
+    private GreetingPresenter _greetings;
 
     private void Start()
     {
         if (library == null || balance == null || encounter == null || run == null
-            || timerDriver == null || resultsView == null || idleBarkDriver == null)
+            || timerDriver == null || resultsView == null || idleBarkDriver == null || guardView == null)
         {
             Debug.LogError("RunSceneBootstrap is missing a reference.", this);
             return;
@@ -39,6 +42,15 @@ public class RunSceneBootstrap : MonoBehaviour
             Debug.LogError("The Content Library has no guards.", this);
             return;
         }
+
+        ISaveService save = new SaveService(new PlayerPrefsSaveStorage(), new JsonSaveSerializer(), SaveKeys.PlayerSave);
+        SaveLoadResult loadResult = save.Load();
+
+        PlayerProgressService progress = new PlayerProgressService(save);
+        MemoryService memory = new MemoryService(save, new SystemClock(), MemoryService.DefaultDecayDays);
+
+        Debug.Log("SAVE | " + loadResult + " | Rep " + progress.Rep + " | Favors " + progress.Favors
+            + " | runs played " + progress.RunsPlayed + " | guards who remember you " + save.Data.guardMemories.Count);
 
         IJudge judge = new RuleJudge(new PersonalityReplyProvider(GuardDialogueCatalog.CreateDefault(), new CannedReplyProvider()));
         SuspicionCalculator calculator = new SuspicionCalculator(SuspicionRuleSet.CreateDefault(balance));
@@ -56,7 +68,7 @@ public class RunSceneBootstrap : MonoBehaviour
             library.Tactics,
             _ledger);
 
-        IGuardSelector selector = new ShuffleGuardSelector(new System.Random());
+        IGuardSelector selector = new MemoryGuardSelector(new ShuffleGuardSelector(new System.Random()), memory);
         _flow = new RunFlow(library.Guards, selector, _ledger, gatesPerRun, balance.MaxStrikes);
 
         _service.AttemptCompleted += _flow.RecordAttempt;
@@ -77,14 +89,8 @@ public class RunSceneBootstrap : MonoBehaviour
 
         IRunRecapBuilder recapBuilder = new RunRecapBuilder(rewards);
 
-        ISaveService save = new SaveService(new PlayerPrefsSaveStorage(), new JsonSaveSerializer(), SaveKeys.PlayerSave);
-        SaveLoadResult loadResult = save.Load();
-
-        PlayerProgressService progress = new PlayerProgressService(save);
         _granter = new RunRewardGranter(_flow, rewards, progress);
-
-        Debug.Log("SAVE | " + loadResult + " | Rep " + progress.Rep + " | Favors " + progress.Favors
-            + " | runs played " + progress.RunsPlayed);
+        _recorder = new GuardMemoryRecorder(_flow, memory);
 
         IPlayerProgress chipProgress = progress;
 
@@ -106,6 +112,9 @@ public class RunSceneBootstrap : MonoBehaviour
             recapBuilder,
             resultsView);
 
+        IGreetingProvider greetingProvider = new MemoryGreetingProvider(memory, CallbackCatalog.CreateDefault(), library.Claims);
+        _greetings = new GreetingPresenter(_flow, greetingProvider, SayGreeting);
+
         run.StartRun();
     }
 
@@ -122,6 +131,24 @@ public class RunSceneBootstrap : MonoBehaviour
             _granter.Dispose();
             _granter = null;
         }
+
+        if (_recorder != null)
+        {
+            _recorder.Dispose();
+            _recorder = null;
+        }
+
+        if (_greetings != null)
+        {
+            _greetings.Dispose();
+            _greetings = null;
+        }
+    }
+
+    private void SayGreeting(string line)
+    {
+        Debug.Log("MEMORY | greeting shown: " + line);
+        guardView.Say(line);
     }
 
     private void LogAttempt(GateAttemptOutcome outcome)
