@@ -10,6 +10,8 @@ public sealed class BalanceTargets
 
     public static BalanceTargets Default => new BalanceTargets(55.0, 70.0, 55.0, 75.0, 20.0);
 
+    public static BalanceTargets MemorySteadyState => new BalanceTargets(40.0, 55.0, 40.0, 70.0, 20.0);
+
     public BalanceTargets(double populationMin, double populationMax, double oneTrickMax, double expertMin, double skillGapMin)
     {
         if (populationMin > populationMax)

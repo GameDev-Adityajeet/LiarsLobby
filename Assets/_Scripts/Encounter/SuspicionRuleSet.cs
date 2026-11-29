@@ -37,7 +37,28 @@ public static class SuspicionRuleSet
             new ConditionalRule(
                 SuspicionFactorType.ClaimReused,
                 balance.ClaimReusePenalty,
-                context => context.ClaimAlreadyUsed)
+                context => context.ClaimAlreadyUsed),
+
+            new ConditionalRule(
+                SuspicionFactorType.Embarrassed,
+                balance.EmbarrassedPenalty,
+                context => context.Memory.WasFooledWith(context.Input.Claim.Id)),
+
+            new ConditionalRule(
+                SuspicionFactorType.Respect,
+                -balance.RespectBribeBonus,
+                context => context.Memory.Respect && context.Input.Tactic.Tone == ToneType.Bribing),
+
+            new ConditionalRule(
+                SuspicionFactorType.Respect,
+                balance.RespectFlatteryPenalty,
+                context => context.Memory.Respect && context.Input.Tactic.Tone == ToneType.Flattering),
+
+            new TacticRepeatRule(
+                balance.PlausibilityMultiplier,
+                balance.WeaknessBonus,
+                balance.TacticRepeatDecayPercent,
+                balance.MaxTacticRepeats)
         };
     }
 }

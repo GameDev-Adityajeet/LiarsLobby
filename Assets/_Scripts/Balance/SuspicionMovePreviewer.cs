@@ -6,17 +6,35 @@ public sealed class SuspicionMovePreviewer : IMovePreviewer
     private readonly IJudge _judge;
     private readonly SuspicionCalculator _calculator;
     private readonly ILieLedgerReader _ledger;
+    private readonly IMemorySnapshotSource _memory;
+    private readonly IContentRepository<ClaimSO> _claims;
 
-    public SuspicionMovePreviewer(IJudge judge, SuspicionCalculator calculator, ILieLedgerReader ledger)
+    public SuspicionMovePreviewer(
+        IJudge judge,
+        SuspicionCalculator calculator,
+        ILieLedgerReader ledger,
+        IMemorySnapshotSource memory = null,
+        IContentRepository<ClaimSO> claims = null)
     {
         _judge = judge ?? throw new ArgumentNullException(nameof(judge));
         _calculator = calculator ?? throw new ArgumentNullException(nameof(calculator));
         _ledger = ledger ?? throw new ArgumentNullException(nameof(ledger));
+        _memory = memory ?? new NullMemorySnapshotSource();
+        _claims = claims;
     }
 
     public int PreviewDelta(GuardArchetypeSO guard, int attemptNumber, ClaimSO claim, TacticSO tactic)
     {
-        JudgeInput input = new JudgeInput(guard, claim, tactic, string.Empty, attemptNumber, null, _ledger.UsedTags);
+        GuardMemorySnapshot memory = _memory.GetSnapshot(guard.Id);
+
+        JudgeInput input = new JudgeInput(
+            guard,
+            claim,
+            tactic,
+            string.Empty,
+            attemptNumber,
+            MemoryTagResolver.Resolve(memory, _claims),
+            _ledger.UsedTags);
 
         Task<JudgeResult> task = _judge.JudgeAsync(input);
 
@@ -29,7 +47,8 @@ public sealed class SuspicionMovePreviewer : IMovePreviewer
             input,
             task.Result,
             _ledger.IsClaimUsed(claim),
-            _ledger.ContradictsLedger(claim));
+            _ledger.ContradictsLedger(claim),
+            memory);
 
         return _calculator.Calculate(context).Delta;
     }

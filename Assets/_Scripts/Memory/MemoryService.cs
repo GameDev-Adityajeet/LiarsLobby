@@ -11,7 +11,7 @@ public interface IGuardMemoryWriter
     void RecordGate(GateSession gate);
 }
 
-public sealed class MemoryService : IGuardMemoryReader, IGuardMemoryWriter
+public sealed class MemoryService : IGuardMemoryReader, IGuardMemoryWriter, IMemorySnapshotSource
 {
     public const int DefaultDecayDays = 5;
 
@@ -52,6 +52,11 @@ public sealed class MemoryService : IGuardMemoryReader, IGuardMemoryWriter
         return true;
     }
 
+    public GuardMemorySnapshot GetSnapshot(string guardId)
+    {
+        return TryGet(guardId, out GuardMemory memory) ? GuardMemorySnapshot.From(memory) : GuardMemorySnapshot.Empty;
+    }
+
     public void RecordGate(GateSession gate)
     {
         if (gate == null)
@@ -89,11 +94,33 @@ public sealed class MemoryService : IGuardMemoryReader, IGuardMemoryWriter
             memories.Add(memory);
         }
 
+        if (memory.tacticIds == null)
+        {
+            memory.tacticIds = new List<string>();
+        }
+
         memory.lastSeenDay = _clock.Today;
+
+        List<string> tacticsThisGate = new List<string>();
 
         foreach (GateAttemptRecord attempt in gate.Attempts)
         {
             Remember(memory.claimIds, attempt.Claim.Id);
+
+            if (!tacticsThisGate.Contains(attempt.Tactic.Id))
+            {
+                tacticsThisGate.Add(attempt.Tactic.Id);
+            }
+        }
+
+        foreach (string tacticId in tacticsThisGate)
+        {
+            memory.tacticIds.Add(tacticId);
+        }
+
+        while (memory.tacticIds.Count > GuardMemory.MaxTactics)
+        {
+            memory.tacticIds.RemoveAt(0);
         }
 
         ClaimSO lastClaim = gate.Attempts[gate.Attempts.Count - 1].Claim;

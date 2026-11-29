@@ -66,7 +66,8 @@ public class RunSceneBootstrap : MonoBehaviour
             evaluator,
             library.Claims,
             library.Tactics,
-            _ledger);
+            _ledger,
+            memory);
 
         IGuardSelector selector = new MemoryGuardSelector(new ShuffleGuardSelector(new System.Random()), memory);
         _flow = new RunFlow(library.Guards, selector, _ledger, gatesPerRun, balance.MaxStrikes);

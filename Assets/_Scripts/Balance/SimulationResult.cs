@@ -8,6 +8,7 @@ public sealed class SimulationResult
     public int GatesPassed { get; }
     public int VaultRuns { get; }
     public int BustedRuns { get; }
+    public bool WithMemory { get; }
 
     public double GatePassPercent => GatesPlayed == 0 ? 0.0 : 100.0 * GatesPassed / GatesPlayed;
     public double VaultPercent => Runs == 0 ? 0.0 : 100.0 * VaultRuns / Runs;
@@ -21,7 +22,8 @@ public sealed class SimulationResult
         int gatesPlayed,
         int gatesPassed,
         int vaultRuns,
-        int bustedRuns)
+        int bustedRuns,
+        bool withMemory = false)
     {
         Role = role;
         ProfileName = profileName ?? string.Empty;
@@ -31,5 +33,6 @@ public sealed class SimulationResult
         GatesPassed = gatesPassed;
         VaultRuns = vaultRuns;
         BustedRuns = bustedRuns;
+        WithMemory = withMemory;
     }
 }

@@ -5,5 +5,8 @@ public enum SuspicionFactorType
     ResistanceHit,
     LedgerContradiction,
     MemoryContradiction,
-    ClaimReused
+    ClaimReused,
+    Embarrassed,
+    Respect,
+    TacticRepeated
 }

@@ -46,7 +46,7 @@ public sealed class BalanceSimulator
         _maxStrikes = maxStrikes;
     }
 
-    public SimulationResult Simulate(PlayerProfile profile, int rep, int runCount, int seed)
+    public SimulationResult Simulate(PlayerProfile profile, int rep, int runCount, int seed, bool withMemory = false)
     {
         if (profile == null)
         {
@@ -73,16 +73,23 @@ public sealed class BalanceSimulator
 
         System.Random random = new System.Random(seed);
         IPlayerStrategy strategy = profile.CreateStrategy(random);
-        IGuardSelector selector = new ShuffleGuardSelector(random);
 
         LieLedger ledger = new LieLedger();
+        MemoryService memory = null;
+        IGuardSelector selector = new ShuffleGuardSelector(random);
+
+        if (withMemory)
+        {
+            memory = new MemoryService(new InMemorySaveService(), new FixedSystemClock(20000), MemoryService.DefaultDecayDays);
+            selector = new MemoryGuardSelector(selector, memory);
+        }
 
         EncounterService service = new EncounterService(
-            _judge, _calculator, _rules, _evaluator, _claims, _tactics, ledger);
+            _judge, _calculator, _rules, _evaluator, _claims, _tactics, ledger, memory);
 
         service.AttemptCompleted += outcome => ledger.Record(outcome.Record.Claim);
 
-        IMovePreviewer previewer = new SuspicionMovePreviewer(_judge, _calculator, ledger);
+        IMovePreviewer previewer = new SuspicionMovePreviewer(_judge, _calculator, ledger, memory, _claims);
 
         int gatesPlayed = 0;
         int gatesPassed = 0;
@@ -110,6 +117,11 @@ public sealed class BalanceSimulator
                 }
 
                 run.CompleteGate(session);
+
+                if (memory != null)
+                {
+                    memory.RecordGate(session);
+                }
             }
 
             gatesPlayed += run.FinishedGates.Count;
@@ -127,7 +139,7 @@ public sealed class BalanceSimulator
         }
 
         return new SimulationResult(
-            profile.Role, profile.Name, rep, runCount, gatesPlayed, gatesPassed, vaultRuns, bustedRuns);
+            profile.Role, profile.Name, rep, runCount, gatesPlayed, gatesPassed, vaultRuns, bustedRuns, withMemory);
     }
 
     private List<ClaimSO> UnlockedClaims(int rep)

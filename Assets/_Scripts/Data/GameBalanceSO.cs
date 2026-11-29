@@ -52,4 +52,17 @@ public class GameBalanceSO : ScriptableObject
     public int FavorsPerPass => favorsPerPass;
     public int VaultBonusRep => vaultBonusRep;
     public int VaultBonusFavors => vaultBonusFavors;
+    
+    [Header("Guard memory (GDD 7.2)")]
+    [SerializeField, Min(0)] private int embarrassedPenalty = 5;
+    [SerializeField, Min(0)] private int respectBribeBonus = 10;
+    [SerializeField, Min(0)] private int respectFlatteryPenalty = 10;
+    [SerializeField, Range(0, 50)] private int tacticRepeatDecayPercent = 10;
+    [SerializeField, Min(1)] private int maxTacticRepeats = 3;
+
+    public int EmbarrassedPenalty => embarrassedPenalty;
+    public int RespectBribeBonus => respectBribeBonus;
+    public int RespectFlatteryPenalty => respectFlatteryPenalty;
+    public int TacticRepeatDecayPercent => tacticRepeatDecayPercent;
+    public int MaxTacticRepeats => maxTacticRepeats;
 }

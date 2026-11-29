@@ -28,6 +28,11 @@ public static class GateReasonDescriber
             return "ran out of time";
         }
 
+        if (AnyAttemptHas(gate, SuspicionFactorType.MemoryContradiction))
+        {
+            return "contradicted what they remember";
+        }
+
         if (AnyAttemptHas(gate, SuspicionFactorType.LedgerContradiction))
         {
             return "changed your story";
@@ -39,6 +44,16 @@ public static class GateReasonDescriber
             {
                 return "reused \"" + attempt.Claim.DisplayName.ToLowerInvariant() + "\"";
             }
+        }
+
+        if (AnyAttemptHas(gate, SuspicionFactorType.Embarrassed))
+        {
+            return "they remembered that lie";
+        }
+
+        if (AnyAttemptHas(gate, SuspicionFactorType.TacticRepeated))
+        {
+            return "same trick as last time";
         }
 
         if (AnyAttemptHas(gate, SuspicionFactorType.ResistanceHit))

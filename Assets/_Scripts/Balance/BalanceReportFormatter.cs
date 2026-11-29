@@ -3,10 +3,10 @@ using System.Text;
 
 public static class BalanceReportFormatter
 {
-    public static string FormatRep(int rep, IReadOnlyList<SimulationResult> results, double population)
+    public static string FormatRep(string title, IReadOnlyList<SimulationResult> results, double population)
     {
         StringBuilder text = new StringBuilder();
-        text.AppendLine("=== Balance at Rep " + rep + " ===");
+        text.AppendLine("=== " + title + " ===");
 
         foreach (SimulationResult result in results)
         {
@@ -22,10 +22,10 @@ public static class BalanceReportFormatter
         return text.ToString();
     }
 
-    public static string FormatChecks(int rep, IReadOnlyList<BalanceCheck> checks)
+    public static string FormatChecks(string title, IReadOnlyList<BalanceCheck> checks)
     {
         StringBuilder text = new StringBuilder();
-        text.AppendLine("=== Balance checks at Rep " + rep + " ===");
+        text.AppendLine("=== " + title + " ===");
 
         foreach (BalanceCheck check in checks)
         {

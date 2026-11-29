@@ -5,6 +5,7 @@ using System.Collections.Generic;
 public sealed class GuardMemory
 {
     public const int MaxClaims = 6;
+    public const int MaxTactics = 8;
 
     public string guardId = string.Empty;
     public int lastSeenDay;
@@ -13,6 +14,7 @@ public sealed class GuardMemory
     public string lastClaimId = string.Empty;
     public List<string> claimIds = new List<string>();
     public List<string> fooledClaimIds = new List<string>();
+    public List<string> tacticIds = new List<string>();
 
     public void Sanitize()
     {
@@ -24,11 +26,12 @@ public sealed class GuardMemory
             lastSeenDay = 0;
         }
 
-        claimIds = CleanList(claimIds);
-        fooledClaimIds = CleanList(fooledClaimIds);
+        claimIds = CleanUnique(claimIds);
+        fooledClaimIds = CleanUnique(fooledClaimIds);
+        tacticIds = CleanRepeating(tacticIds);
     }
 
-    private static List<string> CleanList(List<string> source)
+    private static List<string> CleanUnique(List<string> source)
     {
         List<string> clean = new List<string>();
 
@@ -47,6 +50,29 @@ public sealed class GuardMemory
         }
 
         while (clean.Count > MaxClaims)
+        {
+            clean.RemoveAt(0);
+        }
+
+        return clean;
+    }
+
+    private static List<string> CleanRepeating(List<string> source)
+    {
+        List<string> clean = new List<string>();
+
+        if (source != null)
+        {
+            foreach (string id in source)
+            {
+                if (!string.IsNullOrWhiteSpace(id))
+                {
+                    clean.Add(id);
+                }
+            }
+        }
+
+        while (clean.Count > MaxTactics)
         {
             clean.RemoveAt(0);
         }

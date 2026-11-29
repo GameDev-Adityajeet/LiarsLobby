@@ -11,6 +11,7 @@ public sealed class EncounterService
     private readonly IContentRepository<ClaimSO> _claims;
     private readonly IContentRepository<TacticSO> _tactics;
     private readonly ILieLedgerReader _ledger;
+    private readonly IMemorySnapshotSource _memory;
 
     public event Action<GateAttemptOutcome> AttemptCompleted;
 
@@ -21,7 +22,8 @@ public sealed class EncounterService
         IGateOutcomeEvaluator evaluator,
         IContentRepository<ClaimSO> claims,
         IContentRepository<TacticSO> tactics,
-        ILieLedgerReader ledger)
+        ILieLedgerReader ledger,
+        IMemorySnapshotSource memory = null)
     {
         _judge = judge ?? throw new ArgumentNullException(nameof(judge));
         _calculator = calculator ?? throw new ArgumentNullException(nameof(calculator));
@@ -30,6 +32,7 @@ public sealed class EncounterService
         _claims = claims ?? throw new ArgumentNullException(nameof(claims));
         _tactics = tactics ?? throw new ArgumentNullException(nameof(tactics));
         _ledger = ledger ?? throw new ArgumentNullException(nameof(ledger));
+        _memory = memory ?? new NullMemorySnapshotSource();
     }
 
     public GateSession StartGate(GuardArchetypeSO guard)
@@ -46,7 +49,7 @@ public sealed class EncounterService
         GateSession session,
         PlayerChoice choice,
         string freeText,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default(CancellationToken))
     {
         if (session == null)
         {
@@ -68,13 +71,15 @@ public sealed class EncounterService
             throw new ArgumentException("Unknown tactic id '" + choice.TacticId + "'.", nameof(choice));
         }
 
+        GuardMemorySnapshot memory = _memory.GetSnapshot(session.Guard.Id);
+
         JudgeInput input = new JudgeInput(
             session.Guard,
             claim,
             tactic,
             freeText,
             session.NextAttemptNumber,
-            null,
+            MemoryTagResolver.Resolve(memory, _claims),
             _ledger.UsedTags);
 
         JudgeResult result = await _judge.JudgeAsync(input, cancellationToken);
@@ -83,7 +88,7 @@ public sealed class EncounterService
         bool contradictsLedger = _ledger.ContradictsLedger(claim);
 
         SuspicionChange change = _calculator.Calculate(
-            new SuspicionContext(input, result, claimAlreadyUsed, contradictsLedger));
+            new SuspicionContext(input, result, claimAlreadyUsed, contradictsLedger, memory));
 
         GateEvaluation evaluation = session.ApplyAttempt(input, result, change);
         GateAttemptRecord record = session.Attempts[session.Attempts.Count - 1];

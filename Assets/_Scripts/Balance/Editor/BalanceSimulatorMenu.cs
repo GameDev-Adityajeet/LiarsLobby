@@ -48,47 +48,65 @@ public static class BalanceSimulatorMenu
             balance.MaxStrikes);
 
         IReadOnlyList<PlayerProfile> profiles = PlayerProfiles.CreateDefault();
-        BalanceEvaluator evaluator = new BalanceEvaluator(BalanceTargets.Default);
 
+        bool[] modes = { false, true };
         double startTime = EditorApplication.timeSinceStartup;
-        int totalSteps = RepLevels.Length * profiles.Count;
+        int totalSteps = modes.Length * RepLevels.Length * profiles.Count;
         int step = 0;
-        IReadOnlyList<BalanceCheck> checks = null;
+        bool everythingOk = true;
 
-        foreach (int rep in RepLevels)
+        foreach (bool withMemory in modes)
         {
-            List<SimulationResult> results = new List<SimulationResult>();
+            BalanceEvaluator evaluator = new BalanceEvaluator(
+                withMemory ? BalanceTargets.MemorySteadyState : BalanceTargets.Default);
 
-            foreach (PlayerProfile profile in profiles)
+            string mode = withMemory ? "heavy play, guards remember you" : "first runs, no memory";
+            IReadOnlyList<BalanceCheck> checks = null;
+
+            foreach (int rep in RepLevels)
             {
-                EditorUtility.DisplayProgressBar(
-                    "Balance simulation", "Rep " + rep + ": " + profile.Name, (float)step / totalSteps);
+                List<SimulationResult> results = new List<SimulationResult>();
 
-                results.Add(simulator.Simulate(profile, rep, RunsPerSetting, Seed));
-                step++;
+                foreach (PlayerProfile profile in profiles)
+                {
+                    EditorUtility.DisplayProgressBar(
+                        "Balance simulation",
+                        "Rep " + rep + " (" + mode + "): " + profile.Name,
+                        (float)step / totalSteps);
+
+                    results.Add(simulator.Simulate(profile, rep, RunsPerSetting, Seed, withMemory));
+                    step++;
+                }
+
+                double population = evaluator.PopulationPassPercent(results, profiles);
+                Debug.Log(BalanceReportFormatter.FormatRep("Rep " + rep + " (" + mode + ")", results, population));
+
+                if (checks == null)
+                {
+                    checks = evaluator.Evaluate(results, profiles);
+                }
             }
 
-            double population = evaluator.PopulationPassPercent(results, profiles);
-            Debug.Log(BalanceReportFormatter.FormatRep(rep, results, population));
+            string verdict = BalanceReportFormatter.FormatChecks(
+                "Balance checks at Rep " + RepLevels[0] + " (" + mode + ")", checks);
 
-            if (checks == null)
+            bool ok = BalanceEvaluator.AllPassed(checks);
+            everythingOk &= ok;
+
+            if (ok)
             {
-                checks = evaluator.Evaluate(results, profiles);
+                Debug.Log(verdict);
+            }
+            else
+            {
+                Debug.LogWarning(verdict);
             }
         }
 
-        string verdict = BalanceReportFormatter.FormatChecks(RepLevels[0], checks)
-            + "\n(" + RunsPerSetting + " runs per setting, "
-            + (EditorApplication.timeSinceStartup - startTime).ToString("0.0") + " seconds)";
+        string seconds = (EditorApplication.timeSinceStartup - startTime).ToString("0.0");
 
-        if (BalanceEvaluator.AllPassed(checks))
-        {
-            Debug.Log(verdict);
-        }
-        else
-        {
-            Debug.LogWarning(verdict);
-        }
+        Debug.Log("Balance simulation finished in " + seconds + " seconds (" + RunsPerSetting + " runs per setting). "
+            + (everythingOk ? "ALL TARGETS MET." : "SOME TARGETS MISSED."));
     }
 
     private static T FindAsset<T>() where T : Object
