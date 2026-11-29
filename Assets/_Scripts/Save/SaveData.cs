@@ -13,6 +13,7 @@ public sealed class SaveData
     public const int CurrentVersion = 1;
     public const int MaxCounter = 999999;
     public const int MaxGuardMemories = 64;
+    public const int MaxCaseFiles = 32;
 
     public int version = CurrentVersion;
     public int rep;
@@ -25,6 +26,7 @@ public sealed class SaveData
     public int dailyStreak;
     public int bestDailyStreak;
     public List<GuardMemory> guardMemories = new List<GuardMemory>();
+    public List<GuardFileEntry> caseFiles = new List<GuardFileEntry>();
 
     public void Sanitize()
     {
@@ -39,6 +41,7 @@ public sealed class SaveData
         dailyStreak = Limit(dailyStreak);
         bestDailyStreak = Limit(bestDailyStreak);
         guardMemories = CleanMemories(guardMemories);
+        caseFiles = CleanFiles(caseFiles);
     }
 
     private static int Limit(int value)
@@ -49,6 +52,41 @@ public sealed class SaveData
         }
 
         return value > MaxCounter ? MaxCounter : value;
+    }
+
+    private static List<GuardFileEntry> CleanFiles(List<GuardFileEntry> source)
+    {
+        List<GuardFileEntry> clean = new List<GuardFileEntry>();
+        HashSet<string> seen = new HashSet<string>();
+
+        if (source == null)
+        {
+            return clean;
+        }
+
+        foreach (GuardFileEntry entry in source)
+        {
+            if (entry == null)
+            {
+                continue;
+            }
+
+            entry.Sanitize();
+
+            if (string.IsNullOrWhiteSpace(entry.guardId) || !seen.Add(entry.guardId))
+            {
+                continue;
+            }
+
+            clean.Add(entry);
+
+            if (clean.Count >= MaxCaseFiles)
+            {
+                break;
+            }
+        }
+
+        return clean;
     }
 
     private static List<GuardMemory> CleanMemories(List<GuardMemory> source)

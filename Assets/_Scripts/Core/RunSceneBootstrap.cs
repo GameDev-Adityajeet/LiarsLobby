@@ -28,6 +28,7 @@ public class RunSceneBootstrap : MonoBehaviour
     private GuardMemoryRecorder _recorder;
     private GreetingPresenter _greetings;
     private DailyRunTracker _daily;
+    private CaseFileRecorder _caseFiles;
 
     private void Start()
     {
@@ -108,6 +109,7 @@ public class RunSceneBootstrap : MonoBehaviour
 
         _granter = new RunRewardGranter(_flow, rewards, progress);
         _recorder = new GuardMemoryRecorder(_flow, memory);
+        _caseFiles = new CaseFileRecorder(_flow, new CaseFileService(save));
 
         if (dailyAvailable)
         {
@@ -167,7 +169,13 @@ public class RunSceneBootstrap : MonoBehaviour
             _greetings.Dispose();
             _greetings = null;
         }
-
+        
+        if (_caseFiles != null)
+        {
+            _caseFiles.Dispose();
+            _caseFiles = null;
+        }
+        
         if (_daily != null)
         {
             _daily.Completed -= OnDailyCompleted;
