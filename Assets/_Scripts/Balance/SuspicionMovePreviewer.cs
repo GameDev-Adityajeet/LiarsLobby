@@ -26,6 +26,10 @@ public sealed class SuspicionMovePreviewer : IMovePreviewer
     public int PreviewDelta(GuardArchetypeSO guard, int attemptNumber, ClaimSO claim, TacticSO tactic)
     {
         GuardMemorySnapshot memory = _memory.GetSnapshot(guard.Id);
+        if (tactic.ClearsGrudges)
+        {
+            memory = memory.WithoutGrudges();
+        }
 
         JudgeInput input = new JudgeInput(
             guard,

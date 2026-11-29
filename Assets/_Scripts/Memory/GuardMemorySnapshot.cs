@@ -32,6 +32,11 @@ public sealed class GuardMemorySnapshot
         return new GuardMemorySnapshot(memory.respect, memory.claimIds, memory.fooledClaimIds, memory.tacticIds);
     }
 
+    public GuardMemorySnapshot WithoutGrudges()
+    {
+        return new GuardMemorySnapshot(false, ClaimIds, null, TacticIds);
+    }
+    
     public bool WasFooledWith(string claimId)
     {
         foreach (string id in FooledClaimIds)

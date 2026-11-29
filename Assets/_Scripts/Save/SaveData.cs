@@ -21,6 +21,9 @@ public sealed class SaveData
     public int gatesPassed;
     public int gatesCaught;
     public int vaultsCracked;
+    public int lastDailyDay;
+    public int dailyStreak;
+    public int bestDailyStreak;
     public List<GuardMemory> guardMemories = new List<GuardMemory>();
 
     public void Sanitize()
@@ -32,6 +35,9 @@ public sealed class SaveData
         gatesPassed = Limit(gatesPassed);
         gatesCaught = Limit(gatesCaught);
         vaultsCracked = Limit(vaultsCracked);
+        lastDailyDay = Limit(lastDailyDay);
+        dailyStreak = Limit(dailyStreak);
+        bestDailyStreak = Limit(bestDailyStreak);
         guardMemories = CleanMemories(guardMemories);
     }
 

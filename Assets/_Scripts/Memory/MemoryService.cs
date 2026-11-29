@@ -137,6 +137,15 @@ public sealed class MemoryService : IGuardMemoryReader, IGuardMemoryWriter, IMem
         {
             memory.respect = true;
         }
+        foreach (GateAttemptRecord attempt in gate.Attempts)
+        {
+            if (attempt.Tactic.ClearsGrudges)
+            {
+                memory.respect = false;
+                memory.fooledClaimIds.Clear();
+                break;
+            }
+        }
 
         _save.Save();
     }

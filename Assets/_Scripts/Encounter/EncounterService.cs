@@ -72,6 +72,11 @@ public sealed class EncounterService
         }
 
         GuardMemorySnapshot memory = _memory.GetSnapshot(session.Guard.Id);
+        
+        if (tactic.ClearsGrudges)
+        {
+            memory = memory.WithoutGrudges();
+        }
 
         JudgeInput input = new JudgeInput(
             session.Guard,

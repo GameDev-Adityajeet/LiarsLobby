@@ -37,6 +37,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 387df11dedeb0534d90d5cbd27b0b1c1, type: 2}
     - {fileID: 11400000, guid: edf2f7e207b2db946bbbb4bacc612215, type: 2}
     - {fileID: 11400000, guid: 004b5f10af6f36345ae593173bbf43af, type: 2}
+    - {fileID: 11400000, guid: 4b0f5444df2c14c479a04d3d89804875, type: 2}
   traits:
     items:
     - {fileID: 11400000, guid: e4abdb6e30aea934cbfb74bf8a139c09, type: 2}

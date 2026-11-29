@@ -27,6 +27,7 @@ public class RunSceneBootstrap : MonoBehaviour
     private RunRewardGranter _granter;
     private GuardMemoryRecorder _recorder;
     private GreetingPresenter _greetings;
+    private DailyRunTracker _daily;
 
     private void Start()
     {
@@ -46,8 +47,10 @@ public class RunSceneBootstrap : MonoBehaviour
         ISaveService save = new SaveService(new PlayerPrefsSaveStorage(), new JsonSaveSerializer(), SaveKeys.PlayerSave);
         SaveLoadResult loadResult = save.Load();
 
+        ISystemClock clock = new SystemClock();
         PlayerProgressService progress = new PlayerProgressService(save);
-        MemoryService memory = new MemoryService(save, new SystemClock(), MemoryService.DefaultDecayDays);
+        MemoryService memory = new MemoryService(save, clock, MemoryService.DefaultDecayDays);
+        DailyService dailyService = new DailyService(save, clock);
 
         Debug.Log("SAVE | " + loadResult + " | Rep " + progress.Rep + " | Favors " + progress.Favors
             + " | runs played " + progress.RunsPlayed + " | guards who remember you " + save.Data.guardMemories.Count);
@@ -70,6 +73,19 @@ public class RunSceneBootstrap : MonoBehaviour
             memory);
 
         IGuardSelector selector = new MemoryGuardSelector(new ShuffleGuardSelector(new System.Random()), memory);
+
+        bool dailyRequested = new SceneRunRequest().TakeDaily();
+        bool dailyAvailable = dailyRequested && dailyService.IsAvailable;
+
+        if (dailyAvailable)
+        {
+            selector = new OneShotGuardSelector(new DailyGuardSelector(dailyService.TodaySeed), selector);
+        }
+        else if (dailyRequested)
+        {
+            Debug.Log("DAILY | today's daily was already played, starting a normal run.");
+        }
+
         _flow = new RunFlow(library.Guards, selector, _ledger, gatesPerRun, balance.MaxStrikes);
 
         _service.AttemptCompleted += _flow.RecordAttempt;
@@ -92,6 +108,13 @@ public class RunSceneBootstrap : MonoBehaviour
 
         _granter = new RunRewardGranter(_flow, rewards, progress);
         _recorder = new GuardMemoryRecorder(_flow, memory);
+
+        if (dailyAvailable)
+        {
+            _daily = new DailyRunTracker(_flow, dailyService);
+            _daily.Completed += OnDailyCompleted;
+            Debug.Log("DAILY | today's seeded run started (seed " + dailyService.TodaySeed + ")");
+        }
 
         IPlayerProgress chipProgress = progress;
 
@@ -144,6 +167,18 @@ public class RunSceneBootstrap : MonoBehaviour
             _greetings.Dispose();
             _greetings = null;
         }
+
+        if (_daily != null)
+        {
+            _daily.Completed -= OnDailyCompleted;
+            _daily.Dispose();
+            _daily = null;
+        }
+    }
+
+    private void OnDailyCompleted(DailyCompletion completion)
+    {
+        Debug.Log("DAILY | complete | streak " + completion.Streak + " | +" + completion.FavorsAwarded + " Favors");
     }
 
     private void SayGreeting(string line)
