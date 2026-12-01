@@ -1054,6 +1054,7 @@ GameObject:
   m_Component:
   - component: {fileID: 901452068}
   - component: {fileID: 901452067}
+  - component: {fileID: 901452069}
   m_Layer: 0
   m_Name: BootStrap
   m_TagString: Untagged
@@ -1089,6 +1090,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &901452069
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 901452066}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34fc2ac8e71109341af145d8522e1369, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneAudio
+  music: 0
+  addButtonSounds: 1
 --- !u!1 &996836586
 GameObject:
   m_ObjectHideFlags: 0

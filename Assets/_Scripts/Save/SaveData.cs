@@ -25,6 +25,9 @@ public sealed class SaveData
     public int lastDailyDay;
     public int dailyStreak;
     public int bestDailyStreak;
+    public int sfxPercent = 80;
+    public int musicPercent = 35;
+    public bool audioMuted;
     public List<GuardMemory> guardMemories = new List<GuardMemory>();
     public List<GuardFileEntry> caseFiles = new List<GuardFileEntry>();
 
@@ -40,8 +43,20 @@ public sealed class SaveData
         lastDailyDay = Limit(lastDailyDay);
         dailyStreak = Limit(dailyStreak);
         bestDailyStreak = Limit(bestDailyStreak);
+        sfxPercent = Percent(sfxPercent);
+        musicPercent = Percent(musicPercent);
         guardMemories = CleanMemories(guardMemories);
         caseFiles = CleanFiles(caseFiles);
+    }
+
+    private static int Percent(int value)
+    {
+        if (value < 0)
+        {
+            return 0;
+        }
+
+        return value > 100 ? 100 : value;
     }
 
     private static int Limit(int value)

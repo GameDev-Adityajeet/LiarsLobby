@@ -2104,6 +2104,7 @@ GameObject:
   m_Component:
   - component: {fileID: 712148578}
   - component: {fileID: 712148579}
+  - component: {fileID: 712148580}
   m_Layer: 5
   m_Name: GuardArea
   m_TagString: Untagged
@@ -2150,6 +2151,22 @@ MonoBehaviour:
   propImage: {fileID: 1549290363}
   tellText: {fileID: 770034940}
   speechBubble: {fileID: 937498436}
+--- !u!114 &712148580
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 712148577}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 600c6cd2c2238db41a3d4a6d50db0e7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpeechBlipDriver
+  guardView: {fileID: 712148579}
+  bubble: {fileID: 937498436}
+  speechText: {fileID: 1670602909}
+  charactersPerBlip: 2
 --- !u!1 &759626517
 GameObject:
   m_ObjectHideFlags: 0
@@ -5179,6 +5196,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2114793227}
   - component: {fileID: 2114793228}
+  - component: {fileID: 2114793229}
   m_Layer: 0
   m_Name: BootStrap
   m_TagString: Untagged
@@ -5225,6 +5243,20 @@ MonoBehaviour:
   gatesPerRun: 4
   thinkTimeOverride: 0
   logAttempts: 1
+--- !u!114 &2114793229
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2114793225}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34fc2ac8e71109341af145d8522e1369, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneAudio
+  music: 1
+  addButtonSounds: 1
 --- !u!1001 &2166977291085172810
 PrefabInstance:
   m_ObjectHideFlags: 0

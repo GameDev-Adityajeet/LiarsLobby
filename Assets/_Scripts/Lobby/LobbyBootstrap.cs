@@ -8,12 +8,13 @@ public class LobbyBootstrap : MonoBehaviour
     [SerializeField] private ContentLibrarySO library;
     [SerializeField] private LobbyView lobbyView;
     [SerializeField] private DailyPanelView dailyPanel;
+    [SerializeField] private HeatView heatView;
 
     private void Start()
     {
-        if (library == null || lobbyView == null || dailyPanel == null)
+        if (library == null || lobbyView == null || dailyPanel == null || heatView == null)
         {
-            Debug.LogError("LobbyBootstrap is missing a reference. Check Library, Lobby View and Daily Panel.", this);
+            Debug.LogError("LobbyBootstrap is missing a reference. Check Library, Lobby View, Daily Panel and Heat View.", this);
             return;
         }
 
@@ -30,12 +31,16 @@ public class LobbyBootstrap : MonoBehaviour
         LobbyModel model = builder.Build(save.Data);
         lobbyView.Show(model);
 
+        HeatModel heat = new HeatModelBuilder(library.Guards, library.Claims, memory).Build();
+        heatView.Show(heat);
+
         DailyService daily = new DailyService(save, clock);
         dailyPanel.Show(daily.GetStatus());
         dailyPanel.PlayRequested += OnDailyRequested;
 
         Debug.Log("LOBBY | " + result + " | Rep " + model.Rep + " | Favors " + model.Favors
-            + " | guards who remember you " + model.RememberingGuards);
+            + " | guards who remember you " + model.RememberingGuards
+            + " | wanted level " + heat.Level + "/" + heat.MaxLevel + " | alias " + heat.Alias);
     }
 
     private void OnDestroy()

@@ -20,6 +20,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/CaseFiles.unity
     guid: cadb8d49798892c49b8c6de7784d30a7
+  - enabled: 1
+    path: Assets/Scenes/Settings.unity
+    guid: 324f631f2bfb6a646ac08d9297a108d6
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

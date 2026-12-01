@@ -1107,6 +1107,7 @@ GameObject:
   m_Component:
   - component: {fileID: 901452068}
   - component: {fileID: 901452069}
+  - component: {fileID: 901452070}
   m_Layer: 0
   m_Name: BootStrap
   m_TagString: Untagged
@@ -1143,6 +1144,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CaseFilesBootstrap
   library: {fileID: 11400000, guid: 76c2af05acc29e04d871093e90a13eaa, type: 2}
   view: {fileID: 179338881}
+--- !u!114 &901452070
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 901452066}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34fc2ac8e71109341af145d8522e1369, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneAudio
+  music: 0
+  addButtonSounds: 1
 --- !u!1 &1304346752
 GameObject:
   m_ObjectHideFlags: 0

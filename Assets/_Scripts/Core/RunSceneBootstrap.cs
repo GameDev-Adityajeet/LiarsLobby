@@ -29,6 +29,7 @@ public class RunSceneBootstrap : MonoBehaviour
     private GreetingPresenter _greetings;
     private DailyRunTracker _daily;
     private CaseFileRecorder _caseFiles;
+    private GameAudioDirector _audioDirector;
 
     private void Start()
     {
@@ -141,6 +142,12 @@ public class RunSceneBootstrap : MonoBehaviour
         IGreetingProvider greetingProvider = new MemoryGreetingProvider(memory, CallbackCatalog.CreateDefault(), library.Claims);
         _greetings = new GreetingPresenter(_flow, greetingProvider, SayGreeting);
 
+        IAudioPlayer audio = AudioManager.GetOrCreate();
+        _audioDirector = new GameAudioDirector(_flow, _service, timer, audio);
+
+        TimerTickDriver tickDriver = new GameObject("TimerTicks").AddComponent<TimerTickDriver>();
+        tickDriver.Initialize(timer, audio);
+        
         run.StartRun();
     }
 
@@ -174,6 +181,12 @@ public class RunSceneBootstrap : MonoBehaviour
         {
             _caseFiles.Dispose();
             _caseFiles = null;
+        }
+        
+        if (_audioDirector != null)
+        {
+            _audioDirector.Dispose();
+            _audioDirector = null;
         }
         
         if (_daily != null)
