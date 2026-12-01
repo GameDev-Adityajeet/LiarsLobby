@@ -14,6 +14,7 @@ public class RunSceneBootstrap : MonoBehaviour
     [SerializeField] private RunResultsView resultsView;
     [SerializeField] private IdleBarkDriver idleBarkDriver;
     [SerializeField] private GuardView guardView;
+    [SerializeField] private JuiceExecutor juice;
 
     [Header("Playtest settings")]
     [SerializeField, Min(0)] private int playerRep = 0;
@@ -30,6 +31,7 @@ public class RunSceneBootstrap : MonoBehaviour
     private DailyRunTracker _daily;
     private CaseFileRecorder _caseFiles;
     private GameAudioDirector _audioDirector;
+    private GameJuiceDirector _juiceDirector;
 
     private void Start()
     {
@@ -148,6 +150,11 @@ public class RunSceneBootstrap : MonoBehaviour
         TimerTickDriver tickDriver = new GameObject("TimerTicks").AddComponent<TimerTickDriver>();
         tickDriver.Initialize(timer, audio);
         
+        if (juice != null)
+        {
+            _juiceDirector = new GameJuiceDirector(_flow, _service, timer, juice);
+        }
+        
         run.StartRun();
     }
 
@@ -187,6 +194,12 @@ public class RunSceneBootstrap : MonoBehaviour
         {
             _audioDirector.Dispose();
             _audioDirector = null;
+        }
+        
+        if (_juiceDirector != null)
+        {
+            _juiceDirector.Dispose();
+            _juiceDirector = null;
         }
         
         if (_daily != null)

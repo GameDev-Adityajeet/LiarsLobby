@@ -1055,6 +1055,7 @@ GameObject:
   - component: {fileID: 901452068}
   - component: {fileID: 901452067}
   - component: {fileID: 901452069}
+  - component: {fileID: 901452070}
   m_Layer: 0
   m_Name: BootStrap
   m_TagString: Untagged
@@ -1104,6 +1105,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SceneAudio
   music: 0
   addButtonSounds: 1
+--- !u!114 &901452070
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 901452066}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7839c3dc49a4f0e488d7f7c593ad8778, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneJuice
 --- !u!1 &996836586
 GameObject:
   m_ObjectHideFlags: 0
