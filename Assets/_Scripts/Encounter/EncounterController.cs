@@ -155,7 +155,8 @@ public class EncounterController : MonoBehaviour
         attemptsText.text = "Attempt " + _session.NextAttemptNumber + "/" + total;
     }
     
-    public bool IsAwaitingInput => _session != null && !_session.IsFinished && !IsBusy;
+    public bool IsPaused { get; set; }
+    public bool IsAwaitingInput => _session != null && !_session.IsFinished && !IsBusy && !IsPaused;
 
     public void ShowTimeUp()
     {
