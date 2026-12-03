@@ -28,6 +28,7 @@ public sealed class SaveData
     public int sfxPercent = 80;
     public int musicPercent = 35;
     public bool audioMuted;
+    public bool tutorialDone;
     public List<GuardMemory> guardMemories = new List<GuardMemory>();
     public List<GuardFileEntry> caseFiles = new List<GuardFileEntry>();
 

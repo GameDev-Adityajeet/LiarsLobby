@@ -12,9 +12,11 @@ public class RunSceneBootstrap : MonoBehaviour
     [SerializeField] private RunController run;
     [SerializeField] private ThinkTimerDriver timerDriver;
     [SerializeField] private RunResultsView resultsView;
+    [SerializeField] private ResultsRevealer resultsRevealer;
     [SerializeField] private IdleBarkDriver idleBarkDriver;
     [SerializeField] private GuardView guardView;
     [SerializeField] private JuiceExecutor juice;
+    [SerializeField] private TutorialHintView tutorialHints;
 
     [Header("Playtest settings")]
     [SerializeField, Min(0)] private int playerRep = 0;
@@ -32,6 +34,7 @@ public class RunSceneBootstrap : MonoBehaviour
     private CaseFileRecorder _caseFiles;
     private GameAudioDirector _audioDirector;
     private GameJuiceDirector _juiceDirector;
+    private TutorialDirector _tutorial;
 
     private void Start()
     {
@@ -79,7 +82,8 @@ public class RunSceneBootstrap : MonoBehaviour
         IGuardSelector selector = new MemoryGuardSelector(new ShuffleGuardSelector(new System.Random()), memory);
 
         bool dailyRequested = new SceneRunRequest().TakeDaily();
-        bool dailyAvailable = dailyRequested && dailyService.IsAvailable;
+        bool tutorialPending = !save.Data.tutorialDone && tutorialHints != null;
+        bool dailyAvailable = dailyRequested && dailyService.IsAvailable && !tutorialPending;
 
         if (dailyAvailable)
         {
@@ -87,7 +91,13 @@ public class RunSceneBootstrap : MonoBehaviour
         }
         else if (dailyRequested)
         {
-            Debug.Log("DAILY | today's daily was already played, starting a normal run.");
+            Debug.Log("DAILY | daily skipped (tutorial first, or already played). Starting a normal run.");
+        }
+
+        if (tutorialPending)
+        {
+            selector = new OneShotGuardSelector(
+                new FixedGuardSelector(new[] { "g_gus", "g_marcus" }, selector), selector);
         }
 
         _flow = new RunFlow(library.Guards, selector, _ledger, gatesPerRun, balance.MaxStrikes);
@@ -139,7 +149,7 @@ public class RunSceneBootstrap : MonoBehaviour
             chipProgress,
             timer,
             recapBuilder,
-            resultsView);
+            resultsRevealer != null ? (IRunResultsPresenter)resultsRevealer : resultsView);
 
         IGreetingProvider greetingProvider = new MemoryGreetingProvider(memory, CallbackCatalog.CreateDefault(), library.Claims);
         _greetings = new GreetingPresenter(_flow, greetingProvider, SayGreeting);
@@ -153,6 +163,13 @@ public class RunSceneBootstrap : MonoBehaviour
         if (juice != null)
         {
             _juiceDirector = new GameJuiceDirector(_flow, _service, timer, juice);
+        }
+        
+        if (tutorialPending)
+        {
+            _tutorial = new TutorialDirector(_flow, _service, save, tutorialHints);
+            tutorialHints.SkipRequested += _tutorial.Skip;
+            Debug.Log("TUTORIAL | first run: Gus and Marcus, with hints.");
         }
         
         run.StartRun();
@@ -200,6 +217,17 @@ public class RunSceneBootstrap : MonoBehaviour
         {
             _juiceDirector.Dispose();
             _juiceDirector = null;
+        }
+        
+        if (_tutorial != null)
+        {
+            if (tutorialHints != null)
+            {
+                tutorialHints.SkipRequested -= _tutorial.Skip;
+            }
+
+            _tutorial.Dispose();
+            _tutorial = null;
         }
         
         if (_daily != null)
