@@ -13,6 +13,10 @@ public class EncounterController : MonoBehaviour
     [SerializeField] private PlayerChoicePanel choicePanel;
     [SerializeField] private GateResultBannerView resultBanner;
     [SerializeField] private TMP_Text attemptsText;
+    [SerializeField] private TMP_InputField freeTextInput;
+    [SerializeField] private TMP_Text freeTextNote;
+
+    private FreeTextBudget _freeTextBudget;
 
     [Header("Timing")]
     [SerializeField, Min(0f)] private float replyReadSeconds = 1.4f;
@@ -93,12 +97,68 @@ public class EncounterController : MonoBehaviour
         _attemptRoutine = StartCoroutine(AttemptRoutine(_session, choice));
     }
 
+    public void SetFreeTextBudget(FreeTextBudget budget)
+    {
+        _freeTextBudget = budget;
+        RefreshFreeTextNote(string.Empty);
+    }
+
+    private string TakeFreeText()
+    {
+        if (freeTextInput == null)
+        {
+            return string.Empty;
+        }
+
+        string text = freeTextInput.text == null ? string.Empty : freeTextInput.text.Trim();
+        freeTextInput.text = string.Empty;
+
+        if (text.Length == 0)
+        {
+            return string.Empty;
+        }
+
+        if (ProfanityFilter.ContainsBannedWord(text))
+        {
+            RefreshFreeTextNote("Keep it clean! Your typed words were ignored.");
+            return string.Empty;
+        }
+
+        if (_freeTextBudget == null || !_freeTextBudget.TryConsume())
+        {
+            RefreshFreeTextNote("No typed lies left today. Chips still work!");
+            return string.Empty;
+        }
+
+        RefreshFreeTextNote(string.Empty);
+        return text;
+    }
+
+    private void RefreshFreeTextNote(string message)
+    {
+        if (freeTextNote == null)
+        {
+            return;
+        }
+
+        if (message.Length > 0)
+        {
+            freeTextNote.text = message;
+            return;
+        }
+
+        freeTextNote.text = _freeTextBudget == null
+            ? string.Empty
+            : "Typed lies left today: " + _freeTextBudget.Remaining;
+    }
+    
     private IEnumerator AttemptRoutine(GateSession session, PlayerChoice choice)
     {
         IsBusy = true;
         choicePanel.SetInteractable(false);
 
-        Task<GateAttemptOutcome> task = _service.SubmitAsync(session, choice, string.Empty);
+        string typedText = TakeFreeText();
+        Task<GateAttemptOutcome> task = _service.SubmitAsync(session, choice, typedText);
 
         while (!task.IsCompleted)
         {

@@ -17,6 +17,7 @@ public class RunSceneBootstrap : MonoBehaviour
     [SerializeField] private GuardView guardView;
     [SerializeField] private JuiceExecutor juice;
     [SerializeField] private TutorialHintView tutorialHints;
+    [SerializeField] private LlmJudgeRunner llmRunner;
 
     [Header("Playtest settings")]
     [SerializeField, Min(0)] private int playerRep = 0;
@@ -62,7 +63,19 @@ public class RunSceneBootstrap : MonoBehaviour
         Debug.Log("SAVE | " + loadResult + " | Rep " + progress.Rep + " | Favors " + progress.Favors
             + " | runs played " + progress.RunsPlayed + " | guards who remember you " + save.Data.guardMemories.Count);
 
-        IJudge judge = new RuleJudge(new PersonalityReplyProvider(GuardDialogueCatalog.CreateDefault(), new CannedReplyProvider()));
+        RuleJudge ruleJudge = new RuleJudge(new PersonalityReplyProvider(GuardDialogueCatalog.CreateDefault(), new CannedReplyProvider()));
+        IJudge judge = ruleJudge;
+
+        if (llmRunner != null && llmRunner.IsConfigured)
+        {
+            judge = new CompositeJudge(
+                ruleJudge,
+                llmRunner.Judge,
+                DeviceIdProvider.Get(),
+                guard => MemorySummaryFor(memory, guard),
+                () => _ledger == null || _ledger.UsedTags.Count == 0 ? "none" : string.Join(", ", _ledger.UsedTags));
+        }
+        
         SuspicionCalculator calculator = new SuspicionCalculator(SuspicionRuleSet.CreateDefault(balance));
         GateRules rules = GateRules.FromBalance(balance);
         IGateOutcomeEvaluator evaluator = new GateOutcomeEvaluator(rules);
@@ -141,6 +154,7 @@ public class RunSceneBootstrap : MonoBehaviour
         timerDriver.Initialize(timer);
         idleBarkDriver.Initialize(new TraitBarkSource());
         encounter.Initialize(_service);
+        encounter.SetFreeTextBudget(new FreeTextBudget(save, clock));
 
         run.Initialize(
             _flow,
@@ -243,6 +257,17 @@ public class RunSceneBootstrap : MonoBehaviour
         Debug.Log("DAILY | complete | streak " + completion.Streak + " | +" + completion.FavorsAwarded + " Favors");
     }
 
+    private static string MemorySummaryFor(IGuardMemoryReader memory, GuardArchetypeSO guard)
+    {
+        if (memory == null || guard == null || !memory.TryGet(guard.Id, out GuardMemory entry))
+        {
+            return "none";
+        }
+
+        string outcome = entry.lastGatePassed ? "the player fooled you" : "you caught the player";
+        return "Last visit the player claimed " + entry.lastClaimId + " and " + outcome + ".";
+    }
+    
     private void SayGreeting(string line)
     {
         Debug.Log("MEMORY | greeting shown: " + line);
@@ -265,6 +290,7 @@ public class RunSceneBootstrap : MonoBehaviour
             + outcome.Record.Claim.DisplayName + " + " + outcome.Record.Tactic.DisplayName
             + " | delta " + outcome.Change.Delta
             + " (" + string.Join(", ", factors) + ")"
-            + " | tags used: " + string.Join(", ", _ledger.UsedTags));
+            + " | tags used: " + string.Join(", ", _ledger.UsedTags)
+            + " | judge " + outcome.JudgeResult.Source);
     }
 }

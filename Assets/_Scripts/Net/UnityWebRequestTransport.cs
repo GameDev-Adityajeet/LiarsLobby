@@ -30,13 +30,20 @@ public sealed class UnityWebRequestTransport : ILlmTransport
                 yield return null;
             }
 
+            string responseText = request.downloadHandler != null ? request.downloadHandler.text : null;
             bool ok = request.result == UnityWebRequest.Result.Success;
+            string detail = "";
+            if (!ok && !string.IsNullOrEmpty(responseText))
+            {
+                detail = " | " + (responseText.Length > 200 ? responseText.Substring(0, 200) : responseText);
+            }
+
             done(new TransportResult
             {
                 Ok = ok,
                 Status = request.responseCode,
-                Body = request.downloadHandler != null ? request.downloadHandler.text : null,
-                Error = ok ? null : request.error
+                Body = responseText,
+                Error = ok ? null : request.error + detail
             });
         }
     }
