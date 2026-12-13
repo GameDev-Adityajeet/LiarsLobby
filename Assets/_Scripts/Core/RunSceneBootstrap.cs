@@ -18,7 +18,7 @@ public class RunSceneBootstrap : MonoBehaviour
     [SerializeField] private JuiceExecutor juice;
     [SerializeField] private TutorialHintView tutorialHints;
     [SerializeField] private LlmJudgeRunner llmRunner;
-
+    
     [Header("Playtest settings")]
     [SerializeField, Min(0)] private int playerRep = 0;
     [SerializeField, Min(1)] private int gatesPerRun = 4;
@@ -36,6 +36,8 @@ public class RunSceneBootstrap : MonoBehaviour
     private GameAudioDirector _audioDirector;
     private GameJuiceDirector _juiceDirector;
     private TutorialDirector _tutorial;
+    private EventLogger _logger;
+    private AnalyticsDirector _analytics;
 
     private void Start()
     {
@@ -186,6 +188,16 @@ public class RunSceneBootstrap : MonoBehaviour
             Debug.Log("TUTORIAL | first run: Gus and Marcus, with hints.");
         }
         
+        _logger = new EventLogger(new IEventSink[]
+        {
+            new LocalEventStore(new PlayerPrefsEventStorage(), LocalEventStore.DefaultCapacity),
+            new ConsoleEventSink()
+        });
+
+        string runMode = tutorialPending ? "tutorial" : (dailyAvailable ? "daily" : "normal");
+        _analytics = new AnalyticsDirector(_flow, _service, _logger, judge as ILlmObserver, runMode, progress);
+        encounter.FreeTextCapHit += OnFreeTextCapHit;
+        
         run.StartRun();
     }
 
@@ -244,6 +256,18 @@ public class RunSceneBootstrap : MonoBehaviour
             _tutorial = null;
         }
         
+        
+        if (_analytics != null)
+        {
+            if (encounter != null)
+            {
+                encounter.FreeTextCapHit -= OnFreeTextCapHit;
+            }
+
+            _analytics.Dispose();
+            _analytics = null;
+        }
+        
         if (_daily != null)
         {
             _daily.Completed -= OnDailyCompleted;
@@ -268,9 +292,23 @@ public class RunSceneBootstrap : MonoBehaviour
         return "Last visit the player claimed " + entry.lastClaimId + " and " + outcome + ".";
     }
     
+    private void OnFreeTextCapHit()
+    {
+        if (_logger != null)
+        {
+            _logger.Log(AnalyticsEvents.FreeTextCapHit());
+        }
+    }
+    
     private void SayGreeting(string line)
     {
         Debug.Log("MEMORY | greeting shown: " + line);
+        
+        if (_logger != null)
+        {
+            string guardId = encounter.Session != null ? encounter.Session.Guard.Id : "unknown";
+            _logger.Log(AnalyticsEvents.MemoryCallbackShown(guardId));
+        }
         guardView.Say(line);
     }
 

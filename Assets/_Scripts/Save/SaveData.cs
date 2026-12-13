@@ -31,6 +31,7 @@ public sealed class SaveData
     public bool tutorialDone;
     public int freeTextDay;
     public int freeTextUsedToday;
+    public int freeTextBonusToday;
     public List<GuardMemory> guardMemories = new List<GuardMemory>();
     public List<GuardFileEntry> caseFiles = new List<GuardFileEntry>();
 

@@ -17,6 +17,7 @@ public class EncounterController : MonoBehaviour
     [SerializeField] private TMP_Text freeTextNote;
 
     private FreeTextBudget _freeTextBudget;
+    public event System.Action FreeTextCapHit;
 
     [Header("Timing")]
     [SerializeField, Min(0f)] private float replyReadSeconds = 1.4f;
@@ -126,7 +127,12 @@ public class EncounterController : MonoBehaviour
 
         if (_freeTextBudget == null || !_freeTextBudget.TryConsume())
         {
-            RefreshFreeTextNote("No typed lies left today. Chips still work!");
+            RefreshFreeTextNote("No typed lies left today. Chips still work! (The Store has a demo ad for 3 more.)");
+
+            if (_freeTextBudget != null && FreeTextCapHit != null)
+            {
+                FreeTextCapHit();
+            }
             return string.Empty;
         }
 

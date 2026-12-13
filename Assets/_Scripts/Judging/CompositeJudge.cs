@@ -51,13 +51,14 @@ public static class LlmRequestBuilder
     }
 }
 
-public sealed class CompositeJudge : IJudge
+public sealed class CompositeJudge : IJudge, ILlmObserver
 {
     private readonly RuleJudge _rules;
     private readonly Action<LlmRequest, Action<LlmOutcome>> _askLlm;
     private readonly string _deviceId;
     private readonly Func<GuardArchetypeSO, string> _memorySummaryFor;
     private readonly Func<string> _ledgerSummary;
+    public event Action<LlmOutcome> LlmCompleted;
 
     public CompositeJudge(
         RuleJudge rules,
@@ -91,8 +92,20 @@ public sealed class CompositeJudge : IJudge
             input, _deviceId, _memorySummaryFor(input.Guard), _ledgerSummary());
 
         TaskCompletionSource<JudgeResult> completion = new TaskCompletionSource<JudgeResult>();
+        
+        _askLlm(request, outcome =>
+        {
+            try
+            {
+                LlmCompleted?.Invoke(outcome);
+            }
+            catch (Exception)
+            {
+                // A listener must never stop the judge from answering.
+            }
 
-        _askLlm(request, outcome => completion.TrySetResult(Merge(ruleResult, outcome, input.Guard)));
+            completion.TrySetResult(Merge(ruleResult, outcome, input.Guard));
+        });
 
         return completion.Task;
     }
