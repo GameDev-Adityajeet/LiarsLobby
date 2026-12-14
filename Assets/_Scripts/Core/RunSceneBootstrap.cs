@@ -190,7 +190,13 @@ public class RunSceneBootstrap : MonoBehaviour
             if (introCard != null)
             {
                 encounter.IsPaused = true;
-                introCard.Show(() => encounter.IsPaused = false);
+                tutorialHints.gameObject.SetActive(false);
+
+                introCard.Show(() =>
+                {
+                    encounter.IsPaused = false;
+                    tutorialHints.gameObject.SetActive(true);
+                });
             }
         }
         
