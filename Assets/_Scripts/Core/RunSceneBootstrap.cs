@@ -18,6 +18,7 @@ public class RunSceneBootstrap : MonoBehaviour
     [SerializeField] private JuiceExecutor juice;
     [SerializeField] private TutorialHintView tutorialHints;
     [SerializeField] private LlmJudgeRunner llmRunner;
+    [SerializeField] private IntroCardView introCard;
     
     [Header("Playtest settings")]
     [SerializeField, Min(0)] private int playerRep = 0;
@@ -186,6 +187,11 @@ public class RunSceneBootstrap : MonoBehaviour
             _tutorial = new TutorialDirector(_flow, _service, save, tutorialHints);
             tutorialHints.SkipRequested += _tutorial.Skip;
             Debug.Log("TUTORIAL | first run: Gus and Marcus, with hints.");
+            if (introCard != null)
+            {
+                encounter.IsPaused = true;
+                introCard.Show(() => encounter.IsPaused = false);
+            }
         }
         
         _logger = new EventLogger(new IEventSink[]
