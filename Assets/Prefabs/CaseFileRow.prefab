@@ -288,6 +288,8 @@ GameObject:
   - component: {fileID: 6391619011985132569}
   - component: {fileID: 7041405154297399666}
   - component: {fileID: 669587141086981569}
+  - component: {fileID: 1759567682169835565}
+  - component: {fileID: 4814930316286467783}
   m_Layer: 5
   m_Name: CaseFileRow
   m_TagString: Untagged
@@ -418,6 +420,34 @@ MonoBehaviour:
   weakText: {fileID: 2411373724640812509}
   resistText: {fileID: 7203404959874131060}
   unmetColor: {r: 0.22745098, g: 0.20784314, b: 0.3137255, a: 1}
+--- !u!114 &1759567682169835565
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2642179876704992060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b7449e881c5f5f4c8bad66ba684195c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoundedImage
+  cornerRadius: 24
+--- !u!114 &4814930316286467783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2642179876704992060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.4}
+  m_EffectDistance: {x: 0, y: -6}
+  m_UseGraphicAlpha: 1
 --- !u!1 &2940183236474923663
 GameObject:
   m_ObjectHideFlags: 0
@@ -517,6 +547,8 @@ GameObject:
   - component: {fileID: 8796422204003104304}
   - component: {fileID: 8250882579186318947}
   - component: {fileID: 8966832645209712704}
+  - component: {fileID: 9157473771167497404}
+  - component: {fileID: 6981603678358049293}
   m_Layer: 5
   m_Name: ShapeImage
   m_TagString: Untagged
@@ -601,6 +633,34 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &9157473771167497404
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3167360201471864455}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b7449e881c5f5f4c8bad66ba684195c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoundedImage
+  cornerRadius: 24
+--- !u!114 &6981603678358049293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3167360201471864455}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.4}
+  m_EffectDistance: {x: 0, y: -6}
+  m_UseGraphicAlpha: 1
 --- !u!1 &3915281921617694341
 GameObject:
   m_ObjectHideFlags: 0

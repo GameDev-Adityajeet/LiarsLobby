@@ -3072,6 +3072,7 @@ RectTransform:
   - {fileID: 712320206}
   - {fileID: 1077411809}
   - {fileID: 1386062610}
+  - {fileID: 1275496647}
   - {fileID: 770034939}
   - {fileID: 937498433}
   - {fileID: 1549290361}
@@ -5807,6 +5808,56 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoundedImage
   cornerRadius: 24
+--- !u!1 &1275496646
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1275496647}
+  - component: {fileID: 1275496648}
+  m_Layer: 5
+  m_Name: GuardFace
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1275496647
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1275496646}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 712148578}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 0, y: -70}
+  m_SizeDelta: {x: 200, y: 140}
+  m_Pivot: {x: 0.5, y: 1}
+--- !u!114 &1275496648
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1275496646}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3a24da2b6cff3b41b91c57e7abfa185, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GuardFaceView
+  root: {fileID: 0}
+  suspicionFill: {fileID: 1797883101}
 --- !u!1001 &1335799645
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9239,6 +9290,7 @@ MonoBehaviour:
   shakeTarget: {fileID: 874300820}
   flashOverlay: {fileID: 1217870677}
   guardTarget: {fileID: 712148578}
+  face: {fileID: 1275496648}
 --- !u!114 &2114793232
 MonoBehaviour:
   m_ObjectHideFlags: 0

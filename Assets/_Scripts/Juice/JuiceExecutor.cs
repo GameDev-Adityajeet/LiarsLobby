@@ -9,6 +9,7 @@ public class JuiceExecutor : MonoBehaviour, IJuiceSink
     [SerializeField] private RectTransform shakeTarget;
     [SerializeField] private Graphic flashOverlay;
     [SerializeField] private RectTransform guardTarget;
+    [SerializeField] private GuardFaceView face;
 
     private MotionProfile _profile = MotionProfile.Full;
     private Vector2 _shakeBase;
@@ -60,6 +61,11 @@ public class JuiceExecutor : MonoBehaviour, IJuiceSink
             return;
         }
 
+        if (face != null)
+        {
+            face.React(juiceEvent);
+        }
+        
         JuiceRecipe recipe = JuiceRecipes.For(juiceEvent);
 
         float shake = recipe.ShakePixels * _profile.ShakeScale;
