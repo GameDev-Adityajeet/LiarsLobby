@@ -308,6 +308,8 @@ GameObject:
   - component: {fileID: 1993535951001328568}
   - component: {fileID: 7746895452785255710}
   - component: {fileID: 6884817397032887011}
+  - component: {fileID: 1899969515319829268}
+  - component: {fileID: 7593779598666023705}
   m_Layer: 5
   m_Name: GotItButton
   m_TagString: Untagged
@@ -437,6 +439,34 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &1899969515319829268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1888341196176186737}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b7449e881c5f5f4c8bad66ba684195c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoundedImage
+  cornerRadius: 24
+--- !u!114 &7593779598666023705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1888341196176186737}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.4}
+  m_EffectDistance: {x: 0, y: -6}
+  m_UseGraphicAlpha: 1
 --- !u!1 &4722440661138662910
 GameObject:
   m_ObjectHideFlags: 0
@@ -661,7 +691,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'You are sneaking into a building. A guard stops you at every gate.
 
-    
+
 
     <b>1.</b>
     Pick <b>WHO</b> you pretend to be.
@@ -671,15 +701,15 @@ MonoBehaviour:
     <b>3.</b>
     Press <b>LIE!</b>
 
-    
 
-    Watch the <b>SUSPICION</b> bar. Get it to <b>0</b>
-    and the guard lets you in.
 
-    
+    Watch the <b>SUSPICION</b> bar. Get it to <b>0</b> and
+    the guard lets you in.
 
-    Every guard has a weakness. Their <b>tell</b>
-    is a clue.
+
+
+    Every guard has a weakness. Their <b>tell</b> is
+    a clue.
 
     You can also <b>type your own excuse</b>.
 
