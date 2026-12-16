@@ -65,7 +65,18 @@ public class GuardFaceView : MonoBehaviour
             return;
         }
 
-        float suspicion = suspicionFill != null ? suspicionFill.fillAmount : 0.5f;
+        float suspicion = 0.5f;
+
+        if (suspicionFill != null)
+        {
+            RectTransform bar = (RectTransform)suspicionFill.transform;
+
+            suspicion = BarReader.Fraction(
+                suspicionFill.type == Image.Type.Filled,
+                suspicionFill.fillAmount,
+                bar.anchorMin.x,
+                bar.anchorMax.x);
+        }
 
         _model.Update(Time.unscaledDeltaTime, suspicion);
         Apply(_model.Pose);

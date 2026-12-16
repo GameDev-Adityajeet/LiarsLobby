@@ -1,16 +1,18 @@
-using UnityEngine;
+using System;
 
-public class BarReader : MonoBehaviour
+public static class BarReader
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    // Reads how full a bar is, whichever way the bar was built:
+    // a "Filled" image uses its Fill Amount, any other image is sized with its anchors.
+    public static float Fraction(bool isFilledImage, float fillAmount, float anchorMinX, float anchorMaxX)
     {
-        
-    }
+        float value = isFilledImage ? fillAmount : anchorMaxX - anchorMinX;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        if (float.IsNaN(value) || value < 0f)
+        {
+            return 0f;
+        }
+
+        return value > 1f ? 1f : value;
     }
 }
