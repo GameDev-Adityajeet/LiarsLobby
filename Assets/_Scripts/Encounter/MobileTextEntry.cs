@@ -11,8 +11,6 @@ public class MobileTextEntry : MonoBehaviour
     [SerializeField] private GameObject popupPanel;
     [SerializeField] private TMP_InputField popupInput;
     [SerializeField] private TMP_Text counterText;
-    [SerializeField] private Button doneButton;
-    [SerializeField] private Button cancelButton;
     [SerializeField] private Button backgroundButton;
     [SerializeField] private EncounterController encounter;
     [SerializeField] private bool useInEditor;
@@ -24,9 +22,9 @@ public class MobileTextEntry : MonoBehaviour
     private void Awake()
     {
         if (field == null || overlayButton == null || popupPanel == null
-            || popupInput == null || doneButton == null || cancelButton == null)
+            || popupInput == null || backgroundButton == null)
         {
-            Debug.LogError("MobileTextEntry is missing a reference. Check all the slots except Counter Text, Encounter and Use In Editor.", this);
+            Debug.LogError("MobileTextEntry is missing a reference. Check Field, Overlay Button, Popup Panel, Popup Input and Background Button.", this);
             return;
         }
 
@@ -45,12 +43,7 @@ public class MobileTextEntry : MonoBehaviour
         popupInput.shouldHideMobileInput = true;
 
         overlayButton.onClick.AddListener(Open);
-        doneButton.onClick.AddListener(OnDone);
-        cancelButton.onClick.AddListener(OnCancel);
-        if (backgroundButton != null)
-        {
-            backgroundButton.onClick.AddListener(OnDone);
-        }
+        backgroundButton.onClick.AddListener(Finish);
         popupInput.onValueChanged.AddListener(OnTyping);
         popupInput.onSubmit.AddListener(OnSubmit);
         _wired = true;
@@ -69,13 +62,7 @@ public class MobileTextEntry : MonoBehaviour
         }
 
         overlayButton.onClick.RemoveListener(Open);
-        doneButton.onClick.RemoveListener(OnDone);
-        cancelButton.onClick.RemoveListener(OnCancel);
-
-        if (backgroundButton != null)
-        {
-            backgroundButton.onClick.RemoveListener(OnDone);
-        }
+        backgroundButton.onClick.RemoveListener(Finish);
         popupInput.onValueChanged.RemoveListener(OnTyping);
         popupInput.onSubmit.RemoveListener(OnSubmit);
     }
@@ -107,7 +94,7 @@ public class MobileTextEntry : MonoBehaviour
         }
     }
 
-    private void Close(bool apply)
+    private void Finish()
     {
         if (!_open)
         {
@@ -116,10 +103,7 @@ public class MobileTextEntry : MonoBehaviour
 
         _open = false;
 
-        if (apply)
-        {
-            field.text = TextLimiter.Clean(popupInput.text, MaxLength);
-        }
+        field.text = TextLimiter.Clean(popupInput.text, MaxLength);
 
         popupInput.DeactivateInputField();
         popupPanel.SetActive(false);
@@ -130,23 +114,27 @@ public class MobileTextEntry : MonoBehaviour
         }
     }
 
-    private void OnDone()
-    {
-        Close(true);
-    }
-
-    private void OnCancel()
-    {
-        Close(false);
-    }
-
     private void OnSubmit(string text)
     {
-        Close(true);
+        Finish();
     }
 
     private void OnTyping(string text)
     {
+        if (!_open)
+        {
+            return;
+        }
+
+        // Some phone keyboards have an Enter key that adds a new line.
+        // Treat it as "I'm done" instead.
+        if (text != null && (text.IndexOf('\n') >= 0 || text.IndexOf('\r') >= 0))
+        {
+            popupInput.SetTextWithoutNotify(text.Replace("\r", string.Empty).Replace("\n", string.Empty));
+            Finish();
+            return;
+        }
+
         UpdateCounter(text);
     }
 
